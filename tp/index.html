@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low tech, high life</title>
+<meta name="description" content="Tres años de fotografía analógica en datos: 23 rollos, 667 fotos, seis cámaras.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#16181d;--mut:#646a75;--line:#e6e8ec;--chip:#f3f4f6;--acc:#0b6e74;--film:#17130f;--edge:#e9a43c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;font-weight:800;margin:0 0 14px;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;font-weight:700;margin:0 0 8px;text-wrap:balance}
+p{margin:0;color:var(--mut);max-width:68ch}
+.kick{max-width:none;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.lead{font-size:clamp(16px,1.5vw,18px);color:#3b3f47}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:24px}
+.k{background:var(--chip);border-radius:12px;padding:14px 16px}
+.k b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.k span{font-size:13px;color:var(--mut)}
+section.band{border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:22px}
+.viz{background:#fff;border-radius:12px}
+.note{font-size:13px;color:var(--mut);margin-top:12px;max-width:80ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Portada: tiras de negativo */
+.strips{margin-top:30px}
+.strips-top{margin-bottom:6px}
+.strips-top h2{font-size:18px;margin:0}
+.rojo{color:#d62828}
+.lema{display:inline-block;margin-bottom:6px;font-weight:600;color:var(--ink)}
+.strips-note{font-size:14px;margin:0 0 16px;max-width:80ch}
+.scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.row{margin-bottom:14px}
+.yr{font-weight:700;font-size:13px;color:var(--mut);margin:0 0 4px}
+.row svg{display:block;width:100%;height:auto}
+.fr{cursor:pointer;outline:none}
+.fr:hover .ol,.fr:focus .ol{stroke:#fff;stroke-width:2}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:10px 12px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:7;max-width:290px}
+.tip b{display:block;font-size:14px;margin-bottom:2px}
+.tip .m{color:#c7cbd2}
+
+/* Remate */
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+footer h3{font-size:14px;color:var(--ink);margin:0 0 8px}
+footer ul{margin:0;padding-left:18px;max-width:90ch}footer li{margin-bottom:4px}
+footer a{color:var(--acc)}
+</style></head><body>
+
+<header class="band">
+  <p class="kick">TP visualización de datos personales - El ciclo de vida de la fotografía analógica</p>
+  <h1>Low tech, high life</h1>
+  <p class="lead"><span class="lema">one (<span class="rojo">shot</span>) for the money, two (<span class="rojo">shots</span>) for the show</span><br>Entre noviembre de 2023 y noviembre de 2026 saqué 23 rollos con seis cámaras, en siete países. Junté lo que gasté, cuándo disparé, dónde y de qué color quedaron las fotos, y lo ordené siguiendo la vida de una foto analógica: comprar el rollo, cargar la cámara, disparar y revelar.</p>
+  <div class="strips" aria-label="Los 23 rollos como tiras de negativo">
+    <div class="strips-top">
+      <h2>Los 23 rollos, uno por fotograma</h2>
+    </div>
+    <p class="strips-note">Cada fotograma es un rollo y sus franjas son los seis colores que más aparecen en sus fotos. Arriba, como en el borde de una película, están el número de rollo y la película; abajo, la cámara, el año en que salió esa cámara y cuánto me costó cada foto del rollo. El único fotograma cuadrado es el rollo de medio formato.</p>
+    <div class="scroller" id="strips"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="sec-head">
+    <p class="kick">01 · Comprar el rollo</p>
+  </div>
+  <div class="viz">
+    <div style="min-height:560px" id="datawrapper-vis-sU2GG"><script type="text/javascript" defer src="https://datawrapper.dwcdn.net/sU2GG/embed.js" charset="utf-8" data-target="#datawrapper-vis-sU2GG"></script><noscript><img src="https://datawrapper.dwcdn.net/sU2GG/full.png" alt="Costo por foto de cada rollo" /></noscript></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="sec-head">
+    <p class="kick">02 · Cargar la cámara</p>
+    <h2>¿Qué cámara cargué cada año?</h2>
+    <p class="lead">Cada burbuja es un rollo y su tamaño, las fotos que salieron. La Canon EOS 5000 cargó 11 de los 23 rollos; en 2026 llegó la Nikon FM, y sus cuatro rollos son de Buenos Aires.</p>
+  </div>
+  <div class="viz">
+    <div class="tableauPlaceholder" id="viz-rollos" style="position:relative"><noscript><a href="https://public.tableau.com/views/Camarasporanio/Camarasporanio"><img alt="¿Qué cámara cargué cada año?" src="https://public.tableau.com/static/images/Ca/Camarasporanio/Camarasporanio/1_rss.png" style="border:none" /></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" /><param name="embed_code_version" value="3" /><param name="site_root" value="" /><param name="name" value="Camarasporanio&#47;Camarasporanio" /><param name="tabs" value="no" /><param name="toolbar" value="yes" /><param name="static_image" value="https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ca&#47;Camarasporanio&#47;Camarasporanio&#47;1.png" /><param name="animate_transition" value="yes" /><param name="display_static_image" value="yes" /><param name="display_spinner" value="yes" /><param name="display_overlay" value="yes" /><param name="display_count" value="yes" /><param name="language" value="es-ES" /></object></div>
+    <script type="text/javascript">
+      (function(){var d=document.getElementById('viz-rollos'),v=d.getElementsByTagName('object')[0];
+      function size(){v.style.width='100%';v.style.height=Math.max(420,Math.min(600,d.offsetWidth*0.5))+'px'}
+      size();addEventListener('resize',size);
+      var s=document.createElement('script');s.src='https://public.tableau.com/javascripts/api/viz_v1.js';v.parentNode.insertBefore(s,v)})();
+    </script>
+  </div>
+</section>
+
+<section class="band">
+  <div class="sec-head">
+    <p class="kick">03 · Disparar</p>
+    <p class="lead">De cada rollo elegí algunas fotos y las ubiqué en el mapa: 69 en total. La historia avanza en el orden en que las saqué.</p>
+  </div>
+  <div class="viz">
+    <div class="flourish-embed" data-src="story/3880880"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/story/3880880/thumbnail" width="100%" alt="¿A dónde me llevó la cámara?" /></noscript></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="sec-head">
+    <p class="kick">04 · Revelar y mirar</p>
+  </div>
+  <div class="viz">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="¿De qué color es mi nostalgia? Circle packing de rollos y fotos por color" style="width:100%;height:auto;display:block" viewBox="0 0 1120 830" style="font-family:Montserrat,'Helvetica Neue',Arial,sans-serif">
+<rect width="1120" height="830" fill="#fff"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#1a1a1a">¿De qué color es mi nostalgia?</text>
+<text x="40" y="80" font-size="15" fill="#555">Cada círculo es un rollo y cada punto, una foto, pintada según su familia de color predominante.</text>
+<text x="40" y="100" font-size="15" fill="#555">667 fotos en 23 rollos, 2023-2026.</text>
+<g transform="translate(210,118)">
+<circle cx="403.5" cy="301" r="280" fill="none" stroke="#e2e2e2"/>
+<g><title>R22 · Kodak UltraMax 400&#10;CABA, sep-oct 2026 · 37 fotos</title>
+<circle cx="349.7" cy="304.0" r="47.966" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="343.5" cy="300.0" r="4.3" fill="#e07a1f"><title>R22-01 · Naranja / tierra</title></circle>
+<circle cx="355.9" cy="300.0" r="4.3" fill="#e07a1f"><title>R22-02 · Naranja / tierra</title></circle>
+<circle cx="349.7" cy="310.7" r="4.3" fill="#e07a1f"><title>R22-03 · Naranja / tierra</title></circle>
+<circle cx="349.7" cy="289.3" r="4.3" fill="#e07a1f"><title>R22-04 · Naranja / tierra</title></circle>
+<circle cx="337.3" cy="289.3" r="4.3" fill="#4f9d4a"><title>R22-05 · Verde</title></circle>
+<circle cx="362.1" cy="289.3" r="4.3" fill="#4f9d4a"><title>R22-06 · Verde</title></circle>
+<circle cx="362.1" cy="310.7" r="4.3" fill="#e07a1f"><title>R22-07 · Naranja / tierra</title></circle>
+<circle cx="337.3" cy="310.7" r="4.3" fill="#d62828"><title>R22-08 · Rojo</title></circle>
+<circle cx="331.1" cy="300.0" r="4.3" fill="#d62828"><title>R22-09 · Rojo</title></circle>
+<circle cx="368.3" cy="300.0" r="4.3" fill="#e07a1f"><title>R22-10 · Naranja / tierra</title></circle>
+<circle cx="374.5" cy="310.7" r="4.3" fill="#d62828"><title>R22-11 · Rojo</title></circle>
+<circle cx="324.9" cy="310.7" r="4.3" fill="#d62828"><title>R22-12 · Rojo</title></circle>
+<circle cx="343.5" cy="278.5" r="4.3" fill="#4f9d4a"><title>R22-13 · Verde</title></circle>
+<circle cx="355.9" cy="278.5" r="4.3" fill="#4f9d4a"><title>R22-14 · Verde</title></circle>
+<circle cx="355.9" cy="321.5" r="4.3" fill="#d62828"><title>R22-15 · Rojo</title></circle>
+<circle cx="343.5" cy="321.5" r="4.3" fill="#c9bfb2"><title>R22-16 · Neutro</title></circle>
+<circle cx="349.7" cy="332.2" r="4.3" fill="#4f9d4a"><title>R22-17 · Verde</title></circle>
+<circle cx="349.7" cy="267.8" r="4.3" fill="#4f9d4a"><title>R22-18 · Verde</title></circle>
+<circle cx="374.5" cy="289.3" r="4.3" fill="#d62828"><title>R22-19 · Rojo</title></circle>
+<circle cx="324.9" cy="289.3" r="4.3" fill="#c9bfb2"><title>R22-20 · Neutro</title></circle>
+<circle cx="331.1" cy="278.5" r="4.3" fill="#2f6fd6"><title>R22-21 · Azul</title></circle>
+<circle cx="368.3" cy="278.5" r="4.3" fill="#2f6fd6"><title>R22-22 · Azul</title></circle>
+<circle cx="368.3" cy="321.5" r="4.3" fill="#d62828"><title>R22-23 · Rojo</title></circle>
+<circle cx="331.1" cy="321.5" r="4.3" fill="#2bb3b1"><title>R22-24 · Cian / turquesa</title></circle>
+<circle cx="318.7" cy="321.5" r="4.3" fill="#2bb3b1"><title>R22-25 · Cian / turquesa</title></circle>
+<circle cx="318.7" cy="278.5" r="4.3" fill="#2bb3b1"><title>R22-26 · Cian / turquesa</title></circle>
+<circle cx="380.7" cy="278.5" r="4.3" fill="#2bb3b1"><title>R22-27 · Cian / turquesa</title></circle>
+<circle cx="380.7" cy="321.5" r="4.3" fill="#2f6fd6"><title>R22-28 · Azul</title></circle>
+<circle cx="318.7" cy="300.0" r="4.3" fill="#2f6fd6"><title>R22-29 · Azul</title></circle>
+<circle cx="312.5" cy="289.3" r="4.3" fill="#2bb3b1"><title>R22-30 · Cian / turquesa</title></circle>
+<circle cx="380.7" cy="300.0" r="4.3" fill="#2bb3b1"><title>R22-31 · Cian / turquesa</title></circle>
+<circle cx="386.9" cy="310.7" r="4.3" fill="#e07a1f"><title>R22-32 · Naranja / tierra</title></circle>
+<circle cx="362.1" cy="332.2" r="4.3" fill="#2bb3b1"><title>R22-33 · Cian / turquesa</title></circle>
+<circle cx="337.3" cy="332.2" r="4.3" fill="#2bb3b1"><title>R22-34 · Cian / turquesa</title></circle>
+<circle cx="337.3" cy="267.8" r="4.3" fill="#2bb3b1"><title>R22-35 · Cian / turquesa</title></circle>
+<circle cx="362.1" cy="267.8" r="4.3" fill="#2bb3b1"><title>R22-36 · Cian / turquesa</title></circle>
+<circle cx="355.9" cy="343.0" r="4.3" fill="#2bb3b1"><title>R22-37 · Cian / turquesa</title></circle>
+<text x="349.7" y="257.034" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R22</text></g>
+<g><title>R23 · Kodak UltraMax 400&#10;CABA, oct-nov 2026 · 37 fotos</title>
+<circle cx="449.4" cy="304.0" r="47.966" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="443.2" cy="300.0" r="4.3" fill="#2bb3b1"><title>R23-01 · Cian / turquesa</title></circle>
+<circle cx="455.6" cy="300.0" r="4.3" fill="#2bb3b1"><title>R23-02 · Cian / turquesa</title></circle>
+<circle cx="449.4" cy="310.7" r="4.3" fill="#e07a1f"><title>R23-03 · Naranja / tierra</title></circle>
+<circle cx="449.4" cy="289.3" r="4.3" fill="#e07a1f"><title>R23-04 · Naranja / tierra</title></circle>
+<circle cx="437.0" cy="289.3" r="4.3" fill="#2bb3b1"><title>R23-05 · Cian / turquesa</title></circle>
+<circle cx="461.8" cy="289.3" r="4.3" fill="#2bb3b1"><title>R23-06 · Cian / turquesa</title></circle>
+<circle cx="461.8" cy="310.7" r="4.3" fill="#2bb3b1"><title>R23-07 · Cian / turquesa</title></circle>
+<circle cx="437.0" cy="310.7" r="4.3" fill="#e07a1f"><title>R23-08 · Naranja / tierra</title></circle>
+<circle cx="430.8" cy="300.0" r="4.3" fill="#2bb3b1"><title>R23-09 · Cian / turquesa</title></circle>
+<circle cx="468.0" cy="300.0" r="4.3" fill="#d62828"><title>R23-10 · Rojo</title></circle>
+<circle cx="474.2" cy="310.7" r="4.3" fill="#d62828"><title>R23-11 · Rojo</title></circle>
+<circle cx="424.6" cy="310.7" r="4.3" fill="#e07a1f"><title>R23-12 · Naranja / tierra</title></circle>
+<circle cx="443.2" cy="278.5" r="4.3" fill="#d62828"><title>R23-13 · Rojo</title></circle>
+<circle cx="455.6" cy="278.5" r="4.3" fill="#d62828"><title>R23-14 · Rojo</title></circle>
+<circle cx="455.6" cy="321.5" r="4.3" fill="#d62828"><title>R23-15 · Rojo</title></circle>
+<circle cx="443.2" cy="321.5" r="4.3" fill="#2bb3b1"><title>R23-16 · Cian / turquesa</title></circle>
+<circle cx="449.4" cy="332.2" r="4.3" fill="#2bb3b1"><title>R23-17 · Cian / turquesa</title></circle>
+<circle cx="449.4" cy="267.8" r="4.3" fill="#d62828"><title>R23-18 · Rojo</title></circle>
+<circle cx="474.2" cy="289.3" r="4.3" fill="#e07a1f"><title>R23-19 · Naranja / tierra</title></circle>
+<circle cx="424.6" cy="289.3" r="4.3" fill="#4f9d4a"><title>R23-20 · Verde</title></circle>
+<circle cx="430.8" cy="278.5" r="4.3" fill="#2f6fd6"><title>R23-21 · Azul</title></circle>
+<circle cx="468.0" cy="278.5" r="4.3" fill="#e07a1f"><title>R23-22 · Naranja / tierra</title></circle>
+<circle cx="468.0" cy="321.5" r="4.3" fill="#e07a1f"><title>R23-23 · Naranja / tierra</title></circle>
+<circle cx="430.8" cy="321.5" r="4.3" fill="#d62828"><title>R23-24 · Rojo</title></circle>
+<circle cx="418.4" cy="321.5" r="4.3" fill="#2f6fd6"><title>R23-25 · Azul</title></circle>
+<circle cx="418.4" cy="278.5" r="4.3" fill="#2f6fd6"><title>R23-26 · Azul</title></circle>
+<circle cx="480.4" cy="278.5" r="4.3" fill="#e9c46a"><title>R23-27 · Amarillo</title></circle>
+<circle cx="480.4" cy="321.5" r="4.3" fill="#e07a1f"><title>R23-28 · Naranja / tierra</title></circle>
+<circle cx="418.4" cy="300.0" r="4.3" fill="#e07a1f"><title>R23-29 · Naranja / tierra</title></circle>
+<circle cx="412.2" cy="289.3" r="4.3" fill="#e07a1f"><title>R23-30 · Naranja / tierra</title></circle>
+<circle cx="480.4" cy="300.0" r="4.3" fill="#d62828"><title>R23-31 · Rojo</title></circle>
+<circle cx="486.6" cy="310.7" r="4.3" fill="#e07a1f"><title>R23-32 · Naranja / tierra</title></circle>
+<circle cx="461.8" cy="332.2" r="4.3" fill="#4f9d4a"><title>R23-33 · Verde</title></circle>
+<circle cx="437.0" cy="332.2" r="4.3" fill="#e07a1f"><title>R23-34 · Naranja / tierra</title></circle>
+<circle cx="437.0" cy="267.8" r="4.3" fill="#2f6fd6"><title>R23-35 · Azul</title></circle>
+<circle cx="461.8" cy="267.8" r="4.3" fill="#e07a1f"><title>R23-36 · Naranja / tierra</title></circle>
+<circle cx="455.6" cy="343.0" r="4.3" fill="#e07a1f"><title>R23-37 · Naranja / tierra</title></circle>
+<text x="449.4" y="257.034" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R23</text></g>
+<g><title>R07 · Fujifilm 200&#10;Tokio y Monte Fuji, nov 2024 · 36 fotos</title>
+<circle cx="399.6" cy="389.0" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="393.4" cy="389.0" r="4.3" fill="#e9c46a"><title>R07-01 · Amarillo</title></circle>
+<circle cx="405.8" cy="389.0" r="4.3" fill="#e9c46a"><title>R07-02 · Amarillo</title></circle>
+<circle cx="399.6" cy="399.7" r="4.3" fill="#e07a1f"><title>R07-03 · Naranja / tierra</title></circle>
+<circle cx="399.6" cy="378.3" r="4.3" fill="#4f9d4a"><title>R07-04 · Verde</title></circle>
+<circle cx="387.2" cy="378.3" r="4.3" fill="#e9c46a"><title>R07-05 · Amarillo</title></circle>
+<circle cx="412.0" cy="378.3" r="4.3" fill="#e9c46a"><title>R07-06 · Amarillo</title></circle>
+<circle cx="412.0" cy="399.7" r="4.3" fill="#e9c46a"><title>R07-07 · Amarillo</title></circle>
+<circle cx="387.2" cy="399.7" r="4.3" fill="#e9c46a"><title>R07-08 · Amarillo</title></circle>
+<circle cx="381.0" cy="389.0" r="4.3" fill="#e9c46a"><title>R07-09 · Amarillo</title></circle>
+<circle cx="418.2" cy="389.0" r="4.3" fill="#e9c46a"><title>R07-10 · Amarillo</title></circle>
+<circle cx="424.4" cy="399.7" r="4.3" fill="#e07a1f"><title>R07-11 · Naranja / tierra</title></circle>
+<circle cx="374.8" cy="399.7" r="4.3" fill="#e07a1f"><title>R07-12 · Naranja / tierra</title></circle>
+<circle cx="393.4" cy="367.5" r="4.3" fill="#d62828"><title>R07-13 · Rojo</title></circle>
+<circle cx="405.8" cy="367.5" r="4.3" fill="#d62828"><title>R07-14 · Rojo</title></circle>
+<circle cx="405.8" cy="410.5" r="4.3" fill="#c9bfb2"><title>R07-15 · Neutro</title></circle>
+<circle cx="393.4" cy="410.5" r="4.3" fill="#e07a1f"><title>R07-16 · Naranja / tierra</title></circle>
+<circle cx="399.6" cy="421.2" r="4.3" fill="#e07a1f"><title>R07-17 · Naranja / tierra</title></circle>
+<circle cx="399.6" cy="356.8" r="4.3" fill="#e07a1f"><title>R07-18 · Naranja / tierra</title></circle>
+<circle cx="424.4" cy="378.3" r="4.3" fill="#c9bfb2"><title>R07-19 · Neutro</title></circle>
+<circle cx="374.8" cy="378.3" r="4.3" fill="#e07a1f"><title>R07-20 · Naranja / tierra</title></circle>
+<circle cx="381.0" cy="367.5" r="4.3" fill="#e07a1f"><title>R07-21 · Naranja / tierra</title></circle>
+<circle cx="418.2" cy="367.5" r="4.3" fill="#2f6fd6"><title>R07-22 · Azul</title></circle>
+<circle cx="418.2" cy="410.5" r="4.3" fill="#2f6fd6"><title>R07-23 · Azul</title></circle>
+<circle cx="381.0" cy="410.5" r="4.3" fill="#e07a1f"><title>R07-24 · Naranja / tierra</title></circle>
+<circle cx="368.6" cy="410.5" r="4.3" fill="#e07a1f"><title>R07-25 · Naranja / tierra</title></circle>
+<circle cx="368.6" cy="367.5" r="4.3" fill="#e07a1f"><title>R07-26 · Naranja / tierra</title></circle>
+<circle cx="430.6" cy="367.5" r="4.3" fill="#e07a1f"><title>R07-27 · Naranja / tierra</title></circle>
+<circle cx="430.6" cy="410.5" r="4.3" fill="#e07a1f"><title>R07-28 · Naranja / tierra</title></circle>
+<circle cx="368.6" cy="389.0" r="4.3" fill="#e07a1f"><title>R07-29 · Naranja / tierra</title></circle>
+<circle cx="362.4" cy="378.3" r="4.3" fill="#e07a1f"><title>R07-30 · Naranja / tierra</title></circle>
+<circle cx="430.6" cy="389.0" r="4.3" fill="#e07a1f"><title>R07-31 · Naranja / tierra</title></circle>
+<circle cx="436.8" cy="399.7" r="4.3" fill="#e07a1f"><title>R07-32 · Naranja / tierra</title></circle>
+<circle cx="412.0" cy="421.2" r="4.3" fill="#e07a1f"><title>R07-33 · Naranja / tierra</title></circle>
+<circle cx="387.2" cy="421.2" r="4.3" fill="#e07a1f"><title>R07-34 · Naranja / tierra</title></circle>
+<circle cx="387.2" cy="356.8" r="4.3" fill="#d62828"><title>R07-35 · Rojo</title></circle>
+<circle cx="412.0" cy="356.8" r="4.3" fill="#e07a1f"><title>R07-36 · Naranja / tierra</title></circle>
+<text x="399.6" y="343.176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R07</text></g>
+<g><title>R09 · Kodak Color 100&#10;Tanti y Córdoba, feb 2025 · 36 fotos</title>
+<circle cx="399.6" cy="219.0" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="393.4" cy="219.0" r="4.3" fill="#2f6fd6"><title>R09-01 · Azul</title></circle>
+<circle cx="405.8" cy="219.0" r="4.3" fill="#4f9d4a"><title>R09-02 · Verde</title></circle>
+<circle cx="399.6" cy="229.7" r="4.3" fill="#4f9d4a"><title>R09-03 · Verde</title></circle>
+<circle cx="399.6" cy="208.3" r="4.3" fill="#4f9d4a"><title>R09-04 · Verde</title></circle>
+<circle cx="387.2" cy="208.3" r="4.3" fill="#4f9d4a"><title>R09-05 · Verde</title></circle>
+<circle cx="412.0" cy="208.3" r="4.3" fill="#4f9d4a"><title>R09-06 · Verde</title></circle>
+<circle cx="412.0" cy="229.7" r="4.3" fill="#2f6fd6"><title>R09-07 · Azul</title></circle>
+<circle cx="387.2" cy="229.7" r="4.3" fill="#4f9d4a"><title>R09-08 · Verde</title></circle>
+<circle cx="381.0" cy="219.0" r="4.3" fill="#4f9d4a"><title>R09-09 · Verde</title></circle>
+<circle cx="418.2" cy="219.0" r="4.3" fill="#4f9d4a"><title>R09-10 · Verde</title></circle>
+<circle cx="424.4" cy="229.7" r="4.3" fill="#2f6fd6"><title>R09-11 · Azul</title></circle>
+<circle cx="374.8" cy="229.7" r="4.3" fill="#4f9d4a"><title>R09-12 · Verde</title></circle>
+<circle cx="393.4" cy="197.5" r="4.3" fill="#4f9d4a"><title>R09-13 · Verde</title></circle>
+<circle cx="405.8" cy="197.5" r="4.3" fill="#4f9d4a"><title>R09-14 · Verde</title></circle>
+<circle cx="405.8" cy="240.5" r="4.3" fill="#4f9d4a"><title>R09-15 · Verde</title></circle>
+<circle cx="393.4" cy="240.5" r="4.3" fill="#4f9d4a"><title>R09-16 · Verde</title></circle>
+<circle cx="399.6" cy="251.2" r="4.3" fill="#4f9d4a"><title>R09-17 · Verde</title></circle>
+<circle cx="399.6" cy="186.8" r="4.3" fill="#4f9d4a"><title>R09-18 · Verde</title></circle>
+<circle cx="424.4" cy="208.3" r="4.3" fill="#4f9d4a"><title>R09-19 · Verde</title></circle>
+<circle cx="374.8" cy="208.3" r="4.3" fill="#2f6fd6"><title>R09-20 · Azul</title></circle>
+<circle cx="381.0" cy="197.5" r="4.3" fill="#4f9d4a"><title>R09-21 · Verde</title></circle>
+<circle cx="418.2" cy="197.5" r="4.3" fill="#2bb3b1"><title>R09-22 · Cian / turquesa</title></circle>
+<circle cx="418.2" cy="240.5" r="4.3" fill="#4f9d4a"><title>R09-23 · Verde</title></circle>
+<circle cx="381.0" cy="240.5" r="4.3" fill="#2f6fd6"><title>R09-24 · Azul</title></circle>
+<circle cx="368.6" cy="240.5" r="4.3" fill="#2f6fd6"><title>R09-25 · Azul</title></circle>
+<circle cx="368.6" cy="197.5" r="4.3" fill="#2f6fd6"><title>R09-26 · Azul</title></circle>
+<circle cx="430.6" cy="197.5" r="4.3" fill="#2f6fd6"><title>R09-27 · Azul</title></circle>
+<circle cx="430.6" cy="240.5" r="4.3" fill="#e9c46a"><title>R09-28 · Amarillo</title></circle>
+<circle cx="368.6" cy="219.0" r="4.3" fill="#4f9d4a"><title>R09-29 · Verde</title></circle>
+<circle cx="362.4" cy="208.3" r="4.3" fill="#e9c46a"><title>R09-30 · Amarillo</title></circle>
+<circle cx="430.6" cy="219.0" r="4.3" fill="#e9c46a"><title>R09-31 · Amarillo</title></circle>
+<circle cx="436.8" cy="229.7" r="4.3" fill="#e9c46a"><title>R09-32 · Amarillo</title></circle>
+<circle cx="412.0" cy="251.2" r="4.3" fill="#e9c46a"><title>R09-33 · Amarillo</title></circle>
+<circle cx="387.2" cy="251.2" r="4.3" fill="#2f6fd6"><title>R09-34 · Azul</title></circle>
+<circle cx="387.2" cy="186.8" r="4.3" fill="#4f9d4a"><title>R09-35 · Verde</title></circle>
+<circle cx="412.0" cy="186.8" r="4.3" fill="#4f9d4a"><title>R09-36 · Verde</title></circle>
+<text x="399.6" y="173.176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R09</text></g>
+<g><title>R14 · Kodak UltraMax 400&#10;Ushuaia, dic 2025 · 36 fotos</title>
+<circle cx="302.1" cy="217.7" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="295.9" cy="217.7" r="4.3" fill="#d62828"><title>R14-01 · Rojo</title></circle>
+<circle cx="308.3" cy="217.7" r="4.3" fill="#e07a1f"><title>R14-02 · Naranja / tierra</title></circle>
+<circle cx="302.1" cy="228.4" r="4.3" fill="#e07a1f"><title>R14-03 · Naranja / tierra</title></circle>
+<circle cx="302.1" cy="207.0" r="4.3" fill="#e9c46a"><title>R14-04 · Amarillo</title></circle>
+<circle cx="289.7" cy="207.0" r="4.3" fill="#e9c46a"><title>R14-05 · Amarillo</title></circle>
+<circle cx="314.5" cy="207.0" r="4.3" fill="#c9bfb2"><title>R14-06 · Neutro</title></circle>
+<circle cx="314.5" cy="228.4" r="4.3" fill="#c9bfb2"><title>R14-07 · Neutro</title></circle>
+<circle cx="289.7" cy="228.4" r="4.3" fill="#c9bfb2"><title>R14-08 · Neutro</title></circle>
+<circle cx="283.5" cy="217.7" r="4.3" fill="#e9c46a"><title>R14-09 · Amarillo</title></circle>
+<circle cx="320.7" cy="217.7" r="4.3" fill="#e9c46a"><title>R14-10 · Amarillo</title></circle>
+<circle cx="326.9" cy="228.4" r="4.3" fill="#e07a1f"><title>R14-11 · Naranja / tierra</title></circle>
+<circle cx="277.3" cy="228.4" r="4.3" fill="#e07a1f"><title>R14-12 · Naranja / tierra</title></circle>
+<circle cx="295.9" cy="196.2" r="4.3" fill="#e07a1f"><title>R14-13 · Naranja / tierra</title></circle>
+<circle cx="308.3" cy="196.2" r="4.3" fill="#2f6fd6"><title>R14-14 · Azul</title></circle>
+<circle cx="308.3" cy="239.2" r="4.3" fill="#c9bfb2"><title>R14-15 · Neutro</title></circle>
+<circle cx="295.9" cy="239.2" r="4.3" fill="#e9c46a"><title>R14-16 · Amarillo</title></circle>
+<circle cx="302.1" cy="249.9" r="4.3" fill="#e07a1f"><title>R14-17 · Naranja / tierra</title></circle>
+<circle cx="302.1" cy="185.5" r="4.3" fill="#e9c46a"><title>R14-18 · Amarillo</title></circle>
+<circle cx="326.9" cy="207.0" r="4.3" fill="#4f9d4a"><title>R14-19 · Verde</title></circle>
+<circle cx="277.3" cy="207.0" r="4.3" fill="#4f9d4a"><title>R14-20 · Verde</title></circle>
+<circle cx="283.5" cy="196.2" r="4.3" fill="#4f9d4a"><title>R14-21 · Verde</title></circle>
+<circle cx="320.7" cy="196.2" r="4.3" fill="#e07a1f"><title>R14-22 · Naranja / tierra</title></circle>
+<circle cx="320.7" cy="239.2" r="4.3" fill="#2f6fd6"><title>R14-23 · Azul</title></circle>
+<circle cx="283.5" cy="239.2" r="4.3" fill="#e07a1f"><title>R14-24 · Naranja / tierra</title></circle>
+<circle cx="271.1" cy="239.2" r="4.3" fill="#e07a1f"><title>R14-25 · Naranja / tierra</title></circle>
+<circle cx="271.1" cy="196.2" r="4.3" fill="#e07a1f"><title>R14-26 · Naranja / tierra</title></circle>
+<circle cx="333.1" cy="196.2" r="4.3" fill="#c9bfb2"><title>R14-27 · Neutro</title></circle>
+<circle cx="333.1" cy="239.2" r="4.3" fill="#e07a1f"><title>R14-28 · Naranja / tierra</title></circle>
+<circle cx="271.1" cy="217.7" r="4.3" fill="#e07a1f"><title>R14-29 · Naranja / tierra</title></circle>
+<circle cx="264.9" cy="207.0" r="4.3" fill="#e07a1f"><title>R14-30 · Naranja / tierra</title></circle>
+<circle cx="333.1" cy="217.7" r="4.3" fill="#e07a1f"><title>R14-31 · Naranja / tierra</title></circle>
+<circle cx="339.3" cy="228.4" r="4.3" fill="#c9bfb2"><title>R14-32 · Neutro</title></circle>
+<circle cx="314.5" cy="249.9" r="4.3" fill="#e07a1f"><title>R14-33 · Naranja / tierra</title></circle>
+<circle cx="289.7" cy="249.9" r="4.3" fill="#e07a1f"><title>R14-34 · Naranja / tierra</title></circle>
+<circle cx="289.7" cy="185.5" r="4.3" fill="#c9bfb2"><title>R14-35 · Neutro</title></circle>
+<circle cx="314.5" cy="185.5" r="4.3" fill="#e9c46a"><title>R14-36 · Amarillo</title></circle>
+<text x="302.1" y="171.87599999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R14</text></g>
+<g><title>R16 · Solaris 100&#10;Bariloche, ene 2026 · 36 fotos</title>
+<circle cx="497.0" cy="217.7" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="490.8" cy="217.7" r="4.3" fill="#d62828"><title>R16-01 · Rojo</title></circle>
+<circle cx="503.2" cy="217.7" r="4.3" fill="#d62828"><title>R16-02 · Rojo</title></circle>
+<circle cx="497.0" cy="228.4" r="4.3" fill="#4f9d4a"><title>R16-03 · Verde</title></circle>
+<circle cx="497.0" cy="207.0" r="4.3" fill="#e07a1f"><title>R16-04 · Naranja / tierra</title></circle>
+<circle cx="484.6" cy="207.0" r="4.3" fill="#e07a1f"><title>R16-05 · Naranja / tierra</title></circle>
+<circle cx="509.4" cy="207.0" r="4.3" fill="#e07a1f"><title>R16-06 · Naranja / tierra</title></circle>
+<circle cx="509.4" cy="228.4" r="4.3" fill="#e07a1f"><title>R16-07 · Naranja / tierra</title></circle>
+<circle cx="484.6" cy="228.4" r="4.3" fill="#e9c46a"><title>R16-08 · Amarillo</title></circle>
+<circle cx="478.4" cy="217.7" r="4.3" fill="#e07a1f"><title>R16-09 · Naranja / tierra</title></circle>
+<circle cx="515.6" cy="217.7" r="4.3" fill="#2bb3b1"><title>R16-10 · Cian / turquesa</title></circle>
+<circle cx="521.8" cy="228.4" r="4.3" fill="#2bb3b1"><title>R16-11 · Cian / turquesa</title></circle>
+<circle cx="472.2" cy="228.4" r="4.3" fill="#2bb3b1"><title>R16-12 · Cian / turquesa</title></circle>
+<circle cx="490.8" cy="196.2" r="4.3" fill="#d62828"><title>R16-13 · Rojo</title></circle>
+<circle cx="503.2" cy="196.2" r="4.3" fill="#2bb3b1"><title>R16-14 · Cian / turquesa</title></circle>
+<circle cx="503.2" cy="239.2" r="4.3" fill="#2bb3b1"><title>R16-15 · Cian / turquesa</title></circle>
+<circle cx="490.8" cy="239.2" r="4.3" fill="#e07a1f"><title>R16-16 · Naranja / tierra</title></circle>
+<circle cx="497.0" cy="249.9" r="4.3" fill="#c9bfb2"><title>R16-17 · Neutro</title></circle>
+<circle cx="497.0" cy="185.5" r="4.3" fill="#c9bfb2"><title>R16-18 · Neutro</title></circle>
+<circle cx="521.8" cy="207.0" r="4.3" fill="#e9c46a"><title>R16-19 · Amarillo</title></circle>
+<circle cx="472.2" cy="207.0" r="4.3" fill="#e07a1f"><title>R16-21 · Naranja / tierra</title></circle>
+<circle cx="478.4" cy="196.2" r="4.3" fill="#2bb3b1"><title>R16-22 · Cian / turquesa</title></circle>
+<circle cx="515.6" cy="196.2" r="4.3" fill="#d62828"><title>R16-23 · Rojo</title></circle>
+<circle cx="515.6" cy="239.2" r="4.3" fill="#2bb3b1"><title>R16-24 · Cian / turquesa</title></circle>
+<circle cx="478.4" cy="239.2" r="4.3" fill="#e07a1f"><title>R16-25 · Naranja / tierra</title></circle>
+<circle cx="466.0" cy="239.2" r="4.3" fill="#2bb3b1"><title>R16-26 · Cian / turquesa</title></circle>
+<circle cx="466.0" cy="196.2" r="4.3" fill="#e07a1f"><title>R16-27 · Naranja / tierra</title></circle>
+<circle cx="528.0" cy="196.2" r="4.3" fill="#2bb3b1"><title>R16-28 · Cian / turquesa</title></circle>
+<circle cx="528.0" cy="239.2" r="4.3" fill="#2bb3b1"><title>R16-29 · Cian / turquesa</title></circle>
+<circle cx="466.0" cy="217.7" r="4.3" fill="#4f9d4a"><title>R16-30 · Verde</title></circle>
+<circle cx="459.8" cy="207.0" r="4.3" fill="#2bb3b1"><title>R16-31 · Cian / turquesa</title></circle>
+<circle cx="528.0" cy="217.7" r="4.3" fill="#e07a1f"><title>R16-32 · Naranja / tierra</title></circle>
+<circle cx="534.2" cy="228.4" r="4.3" fill="#e07a1f"><title>R16-33 · Naranja / tierra</title></circle>
+<circle cx="509.4" cy="249.9" r="4.3" fill="#e07a1f"><title>R16-34 · Naranja / tierra</title></circle>
+<circle cx="484.6" cy="249.9" r="4.3" fill="#4f9d4a"><title>R16-35 · Verde</title></circle>
+<circle cx="484.6" cy="185.5" r="4.3" fill="#4f9d4a"><title>R16-36 · Verde</title></circle>
+<circle cx="509.4" cy="185.5" r="4.3" fill="#4f9d4a"><title>R16-37 · Verde</title></circle>
+<text x="497.0" y="171.87599999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R16</text></g>
+<g><title>R18 · Kodak Gold 200&#10;Villa Cañada del Sauce, feb 2026 · 36 fotos</title>
+<circle cx="497.0" cy="390.3" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="490.8" cy="390.3" r="4.3" fill="#e07a1f"><title>R18-01 · Naranja / tierra</title></circle>
+<circle cx="503.2" cy="390.3" r="4.3" fill="#e07a1f"><title>R18-02 · Naranja / tierra</title></circle>
+<circle cx="497.0" cy="401.0" r="4.3" fill="#e07a1f"><title>R18-03 · Naranja / tierra</title></circle>
+<circle cx="497.0" cy="379.6" r="4.3" fill="#2f6fd6"><title>R18-04 · Azul</title></circle>
+<circle cx="484.6" cy="379.6" r="4.3" fill="#e07a1f"><title>R18-05 · Naranja / tierra</title></circle>
+<circle cx="509.4" cy="379.6" r="4.3" fill="#2f6fd6"><title>R18-06 · Azul</title></circle>
+<circle cx="509.4" cy="401.0" r="4.3" fill="#e07a1f"><title>R18-07 · Naranja / tierra</title></circle>
+<circle cx="484.6" cy="401.0" r="4.3" fill="#e07a1f"><title>R18-08 · Naranja / tierra</title></circle>
+<circle cx="478.4" cy="390.3" r="4.3" fill="#e07a1f"><title>R18-09 · Naranja / tierra</title></circle>
+<circle cx="515.6" cy="390.3" r="4.3" fill="#e07a1f"><title>R18-10 · Naranja / tierra</title></circle>
+<circle cx="521.8" cy="401.0" r="4.3" fill="#e07a1f"><title>R18-11 · Naranja / tierra</title></circle>
+<circle cx="472.2" cy="401.0" r="4.3" fill="#e07a1f"><title>R18-12 · Naranja / tierra</title></circle>
+<circle cx="490.8" cy="368.8" r="4.3" fill="#e07a1f"><title>R18-13 · Naranja / tierra</title></circle>
+<circle cx="503.2" cy="368.8" r="4.3" fill="#e07a1f"><title>R18-14 · Naranja / tierra</title></circle>
+<circle cx="503.2" cy="411.8" r="4.3" fill="#e07a1f"><title>R18-15 · Naranja / tierra</title></circle>
+<circle cx="490.8" cy="411.8" r="4.3" fill="#e07a1f"><title>R18-16 · Naranja / tierra</title></circle>
+<circle cx="497.0" cy="422.5" r="4.3" fill="#e07a1f"><title>R18-17 · Naranja / tierra</title></circle>
+<circle cx="497.0" cy="358.1" r="4.3" fill="#e07a1f"><title>R18-18 · Naranja / tierra</title></circle>
+<circle cx="521.8" cy="379.6" r="4.3" fill="#e07a1f"><title>R18-19 · Naranja / tierra</title></circle>
+<circle cx="472.2" cy="379.6" r="4.3" fill="#e07a1f"><title>R18-20 · Naranja / tierra</title></circle>
+<circle cx="478.4" cy="368.8" r="4.3" fill="#e07a1f"><title>R18-21 · Naranja / tierra</title></circle>
+<circle cx="515.6" cy="368.8" r="4.3" fill="#e07a1f"><title>R18-22 · Naranja / tierra</title></circle>
+<circle cx="515.6" cy="411.8" r="4.3" fill="#e07a1f"><title>R18-23 · Naranja / tierra</title></circle>
+<circle cx="478.4" cy="411.8" r="4.3" fill="#e07a1f"><title>R18-24 · Naranja / tierra</title></circle>
+<circle cx="466.0" cy="411.8" r="4.3" fill="#e07a1f"><title>R18-25 · Naranja / tierra</title></circle>
+<circle cx="466.0" cy="368.8" r="4.3" fill="#e07a1f"><title>R18-26 · Naranja / tierra</title></circle>
+<circle cx="528.0" cy="368.8" r="4.3" fill="#e07a1f"><title>R18-27 · Naranja / tierra</title></circle>
+<circle cx="528.0" cy="411.8" r="4.3" fill="#e07a1f"><title>R18-28 · Naranja / tierra</title></circle>
+<circle cx="466.0" cy="390.3" r="4.3" fill="#e07a1f"><title>R18-29 · Naranja / tierra</title></circle>
+<circle cx="459.8" cy="379.6" r="4.3" fill="#e07a1f"><title>R18-30 · Naranja / tierra</title></circle>
+<circle cx="528.0" cy="390.3" r="4.3" fill="#e07a1f"><title>R18-31 · Naranja / tierra</title></circle>
+<circle cx="534.2" cy="401.0" r="4.3" fill="#e07a1f"><title>R18-32 · Naranja / tierra</title></circle>
+<circle cx="509.4" cy="422.5" r="4.3" fill="#e07a1f"><title>R18-33 · Naranja / tierra</title></circle>
+<circle cx="484.6" cy="422.5" r="4.3" fill="#e07a1f"><title>R18-34 · Naranja / tierra</title></circle>
+<circle cx="484.6" cy="358.1" r="4.3" fill="#e07a1f"><title>R18-35 · Naranja / tierra</title></circle>
+<circle cx="509.4" cy="358.1" r="4.3" fill="#e07a1f"><title>R18-36 · Naranja / tierra</title></circle>
+<text x="497.0" y="344.476" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R18</text></g>
+<g><title>R13 · Kodak Gold 200&#10;Córdoba, La Rioja, CABA y Tigre, 2025 · 35 fotos</title>
+<circle cx="302.1" cy="390.3" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="295.9" cy="390.3" r="4.3" fill="#e07a1f"><title>R13-01 · Naranja / tierra</title></circle>
+<circle cx="308.3" cy="390.3" r="4.3" fill="#4f9d4a"><title>R13-02 · Verde</title></circle>
+<circle cx="302.1" cy="401.0" r="4.3" fill="#e07a1f"><title>R13-03 · Naranja / tierra</title></circle>
+<circle cx="302.1" cy="379.6" r="4.3" fill="#e9c46a"><title>R13-04 · Amarillo</title></circle>
+<circle cx="289.7" cy="379.6" r="4.3" fill="#d62828"><title>R13-05 · Rojo</title></circle>
+<circle cx="314.5" cy="379.6" r="4.3" fill="#e07a1f"><title>R13-06 · Naranja / tierra</title></circle>
+<circle cx="314.5" cy="401.0" r="4.3" fill="#e07a1f"><title>R13-07 · Naranja / tierra</title></circle>
+<circle cx="289.7" cy="401.0" r="4.3" fill="#e07a1f"><title>R13-08 · Naranja / tierra</title></circle>
+<circle cx="283.5" cy="390.3" r="4.3" fill="#d62828"><title>R13-09 · Rojo</title></circle>
+<circle cx="320.7" cy="390.3" r="4.3" fill="#d62828"><title>R13-10 · Rojo</title></circle>
+<circle cx="326.9" cy="401.0" r="4.3" fill="#d62828"><title>R13-11 · Rojo</title></circle>
+<circle cx="277.3" cy="401.0" r="4.3" fill="#4f9d4a"><title>R13-12 · Verde</title></circle>
+<circle cx="295.9" cy="368.8" r="4.3" fill="#e07a1f"><title>R13-13 · Naranja / tierra</title></circle>
+<circle cx="308.3" cy="368.8" r="4.3" fill="#e07a1f"><title>R13-14 · Naranja / tierra</title></circle>
+<circle cx="308.3" cy="411.8" r="4.3" fill="#4f9d4a"><title>R13-15 · Verde</title></circle>
+<circle cx="295.9" cy="411.8" r="4.3" fill="#e07a1f"><title>R13-16 · Naranja / tierra</title></circle>
+<circle cx="302.1" cy="422.5" r="4.3" fill="#2bb3b1"><title>R13-17 · Cian / turquesa</title></circle>
+<circle cx="302.1" cy="358.1" r="4.3" fill="#e07a1f"><title>R13-18 · Naranja / tierra</title></circle>
+<circle cx="326.9" cy="379.6" r="4.3" fill="#e07a1f"><title>R13-19 · Naranja / tierra</title></circle>
+<circle cx="277.3" cy="379.6" r="4.3" fill="#e9c46a"><title>R13-20 · Amarillo</title></circle>
+<circle cx="283.5" cy="368.8" r="4.3" fill="#4f9d4a"><title>R13-21 · Verde</title></circle>
+<circle cx="320.7" cy="368.8" r="4.3" fill="#e07a1f"><title>R13-22 · Naranja / tierra</title></circle>
+<circle cx="320.7" cy="411.8" r="4.3" fill="#4f9d4a"><title>R13-23 · Verde</title></circle>
+<circle cx="283.5" cy="411.8" r="4.3" fill="#4f9d4a"><title>R13-24 · Verde</title></circle>
+<circle cx="271.1" cy="411.8" r="4.3" fill="#e07a1f"><title>R13-25 · Naranja / tierra</title></circle>
+<circle cx="271.1" cy="368.8" r="4.3" fill="#e07a1f"><title>R13-26 · Naranja / tierra</title></circle>
+<circle cx="333.1" cy="368.8" r="4.3" fill="#2bb3b1"><title>R13-27 · Cian / turquesa</title></circle>
+<circle cx="333.1" cy="411.8" r="4.3" fill="#4f9d4a"><title>R13-28 · Verde</title></circle>
+<circle cx="271.1" cy="390.3" r="4.3" fill="#e07a1f"><title>R13-29 · Naranja / tierra</title></circle>
+<circle cx="264.9" cy="379.6" r="4.3" fill="#e07a1f"><title>R13-30 · Naranja / tierra</title></circle>
+<circle cx="333.1" cy="390.3" r="4.3" fill="#4f9d4a"><title>R13-31 · Verde</title></circle>
+<circle cx="339.3" cy="401.0" r="4.3" fill="#e07a1f"><title>R13-32 · Naranja / tierra</title></circle>
+<circle cx="314.5" cy="422.5" r="4.3" fill="#e07a1f"><title>R13-33 · Naranja / tierra</title></circle>
+<circle cx="289.7" cy="422.5" r="4.3" fill="#e07a1f"><title>R13-34 · Naranja / tierra</title></circle>
+<circle cx="289.7" cy="358.1" r="4.3" fill="#d62828"><title>R13-35 · Rojo</title></circle>
+<text x="302.1" y="344.476" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R13</text></g>
+<g><title>R06 · Ilford XP2 400&#10;Queensland y Sydney, 2024 · 34 fotos</title>
+<circle cx="251.2" cy="300.7" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="245.0" cy="300.7" r="4.3" fill="#8a8a8a"><title>R06-02 · Blanco y negro</title></circle>
+<circle cx="257.4" cy="300.7" r="4.3" fill="#8a8a8a"><title>R06-03 · Blanco y negro</title></circle>
+<circle cx="251.2" cy="311.4" r="4.3" fill="#8a8a8a"><title>R06-04 · Blanco y negro</title></circle>
+<circle cx="251.2" cy="290.0" r="4.3" fill="#8a8a8a"><title>R06-05 · Blanco y negro</title></circle>
+<circle cx="238.8" cy="290.0" r="4.3" fill="#8a8a8a"><title>R06-06 · Blanco y negro</title></circle>
+<circle cx="263.6" cy="290.0" r="4.3" fill="#8a8a8a"><title>R06-07 · Blanco y negro</title></circle>
+<circle cx="263.6" cy="311.4" r="4.3" fill="#8a8a8a"><title>R06-08 · Blanco y negro</title></circle>
+<circle cx="238.8" cy="311.4" r="4.3" fill="#8a8a8a"><title>R06-09 · Blanco y negro</title></circle>
+<circle cx="232.6" cy="300.7" r="4.3" fill="#8a8a8a"><title>R06-10 · Blanco y negro</title></circle>
+<circle cx="269.8" cy="300.7" r="4.3" fill="#8a8a8a"><title>R06-11 · Blanco y negro</title></circle>
+<circle cx="276.0" cy="311.4" r="4.3" fill="#8a8a8a"><title>R06-12 · Blanco y negro</title></circle>
+<circle cx="226.4" cy="311.4" r="4.3" fill="#8a8a8a"><title>R06-13 · Blanco y negro</title></circle>
+<circle cx="245.0" cy="279.2" r="4.3" fill="#8a8a8a"><title>R06-14 · Blanco y negro</title></circle>
+<circle cx="257.4" cy="279.2" r="4.3" fill="#8a8a8a"><title>R06-15 · Blanco y negro</title></circle>
+<circle cx="257.4" cy="322.2" r="4.3" fill="#8a8a8a"><title>R06-16 · Blanco y negro</title></circle>
+<circle cx="245.0" cy="322.2" r="4.3" fill="#8a8a8a"><title>R06-17 · Blanco y negro</title></circle>
+<circle cx="251.2" cy="332.9" r="4.3" fill="#8a8a8a"><title>R06-18 · Blanco y negro</title></circle>
+<circle cx="251.2" cy="268.5" r="4.3" fill="#8a8a8a"><title>R06-19 · Blanco y negro</title></circle>
+<circle cx="276.0" cy="290.0" r="4.3" fill="#8a8a8a"><title>R06-20 · Blanco y negro</title></circle>
+<circle cx="226.4" cy="290.0" r="4.3" fill="#8a8a8a"><title>R06-21 · Blanco y negro</title></circle>
+<circle cx="232.6" cy="279.2" r="4.3" fill="#8a8a8a"><title>R06-22 · Blanco y negro</title></circle>
+<circle cx="269.8" cy="279.2" r="4.3" fill="#8a8a8a"><title>R06-23 · Blanco y negro</title></circle>
+<circle cx="269.8" cy="322.2" r="4.3" fill="#8a8a8a"><title>R06-24 · Blanco y negro</title></circle>
+<circle cx="232.6" cy="322.2" r="4.3" fill="#8a8a8a"><title>R06-25 · Blanco y negro</title></circle>
+<circle cx="220.2" cy="322.2" r="4.3" fill="#8a8a8a"><title>R06-26 · Blanco y negro</title></circle>
+<circle cx="220.2" cy="279.2" r="4.3" fill="#8a8a8a"><title>R06-27 · Blanco y negro</title></circle>
+<circle cx="282.2" cy="279.2" r="4.3" fill="#8a8a8a"><title>R06-28 · Blanco y negro</title></circle>
+<circle cx="282.2" cy="322.2" r="4.3" fill="#8a8a8a"><title>R06-29 · Blanco y negro</title></circle>
+<circle cx="220.2" cy="300.7" r="4.3" fill="#8a8a8a"><title>R06-30 · Blanco y negro</title></circle>
+<circle cx="214.0" cy="290.0" r="4.3" fill="#8a8a8a"><title>R06-31 · Blanco y negro</title></circle>
+<circle cx="282.2" cy="300.7" r="4.3" fill="#8a8a8a"><title>R06-32 · Blanco y negro</title></circle>
+<circle cx="288.4" cy="311.4" r="4.3" fill="#8a8a8a"><title>R06-33 · Blanco y negro</title></circle>
+<circle cx="263.6" cy="332.9" r="4.3" fill="#8a8a8a"><title>R06-34 · Blanco y negro</title></circle>
+<circle cx="238.8" cy="332.9" r="4.3" fill="#8a8a8a"><title>R06-36 · Blanco y negro</title></circle>
+<text x="251.2" y="254.87599999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R06</text></g>
+<g><title>R15 · Kodak Gold 200&#10;Bariloche, ene 2026 · 33 fotos</title>
+<circle cx="547.9" cy="300.7" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="541.7" cy="300.7" r="4.3" fill="#4f9d4a"><title>R15-01 · Verde</title></circle>
+<circle cx="554.1" cy="300.7" r="4.3" fill="#e07a1f"><title>R15-02 · Naranja / tierra</title></circle>
+<circle cx="547.9" cy="311.4" r="4.3" fill="#e07a1f"><title>R15-03 · Naranja / tierra</title></circle>
+<circle cx="547.9" cy="290.0" r="4.3" fill="#e07a1f"><title>R15-04 · Naranja / tierra</title></circle>
+<circle cx="535.5" cy="290.0" r="4.3" fill="#e07a1f"><title>R15-05 · Naranja / tierra</title></circle>
+<circle cx="560.3" cy="290.0" r="4.3" fill="#e07a1f"><title>R15-06 · Naranja / tierra</title></circle>
+<circle cx="560.3" cy="311.4" r="4.3" fill="#e07a1f"><title>R15-07 · Naranja / tierra</title></circle>
+<circle cx="535.5" cy="311.4" r="4.3" fill="#e9c46a"><title>R15-08 · Amarillo</title></circle>
+<circle cx="529.3" cy="300.7" r="4.3" fill="#e07a1f"><title>R15-09 · Naranja / tierra</title></circle>
+<circle cx="566.5" cy="300.7" r="4.3" fill="#e07a1f"><title>R15-10 · Naranja / tierra</title></circle>
+<circle cx="572.7" cy="311.4" r="4.3" fill="#e07a1f"><title>R15-11 · Naranja / tierra</title></circle>
+<circle cx="523.1" cy="311.4" r="4.3" fill="#c9bfb2"><title>R15-12 · Neutro</title></circle>
+<circle cx="541.7" cy="279.2" r="4.3" fill="#c9bfb2"><title>R15-13 · Neutro</title></circle>
+<circle cx="554.1" cy="279.2" r="4.3" fill="#e07a1f"><title>R15-14 · Naranja / tierra</title></circle>
+<circle cx="554.1" cy="322.2" r="4.3" fill="#e9c46a"><title>R15-15 · Amarillo</title></circle>
+<circle cx="541.7" cy="322.2" r="4.3" fill="#c9bfb2"><title>R15-16 · Neutro</title></circle>
+<circle cx="547.9" cy="332.9" r="4.3" fill="#e07a1f"><title>R15-17 · Naranja / tierra</title></circle>
+<circle cx="547.9" cy="268.5" r="4.3" fill="#4f9d4a"><title>R15-18 · Verde</title></circle>
+<circle cx="572.7" cy="290.0" r="4.3" fill="#e07a1f"><title>R15-19 · Naranja / tierra</title></circle>
+<circle cx="523.1" cy="290.0" r="4.3" fill="#e07a1f"><title>R15-23 · Naranja / tierra</title></circle>
+<circle cx="529.3" cy="279.2" r="4.3" fill="#e07a1f"><title>R15-24 · Naranja / tierra</title></circle>
+<circle cx="566.5" cy="279.2" r="4.3" fill="#2bb3b1"><title>R15-25 · Cian / turquesa</title></circle>
+<circle cx="566.5" cy="322.2" r="4.3" fill="#e07a1f"><title>R15-26 · Naranja / tierra</title></circle>
+<circle cx="529.3" cy="322.2" r="4.3" fill="#e07a1f"><title>R15-27 · Naranja / tierra</title></circle>
+<circle cx="516.9" cy="322.2" r="4.3" fill="#e07a1f"><title>R15-28 · Naranja / tierra</title></circle>
+<circle cx="516.9" cy="279.2" r="4.3" fill="#e07a1f"><title>R15-29 · Naranja / tierra</title></circle>
+<circle cx="578.9" cy="279.2" r="4.3" fill="#e07a1f"><title>R15-30 · Naranja / tierra</title></circle>
+<circle cx="578.9" cy="322.2" r="4.3" fill="#e07a1f"><title>R15-31 · Naranja / tierra</title></circle>
+<circle cx="516.9" cy="300.7" r="4.3" fill="#e07a1f"><title>R15-32 · Naranja / tierra</title></circle>
+<circle cx="510.7" cy="290.0" r="4.3" fill="#e07a1f"><title>R15-33 · Naranja / tierra</title></circle>
+<circle cx="578.9" cy="300.7" r="4.3" fill="#e07a1f"><title>R15-34 · Naranja / tierra</title></circle>
+<circle cx="585.1" cy="311.4" r="4.3" fill="#e07a1f"><title>R15-35 · Naranja / tierra</title></circle>
+<circle cx="560.3" cy="332.9" r="4.3" fill="#e07a1f"><title>R15-36 · Naranja / tierra</title></circle>
+<text x="547.9" y="254.87599999999998" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R15</text></g>
+<g><title>R17 · Kodak T-MAX 100&#10;Villa Cañada del Sauce y CABA, feb 2026 · 32 fotos</title>
+<circle cx="594.3" cy="386.4" r="46.824" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="588.1" cy="386.4" r="4.3" fill="#8a8a8a"><title>R17-01 · Blanco y negro</title></circle>
+<circle cx="600.5" cy="386.4" r="4.3" fill="#8a8a8a"><title>R17-02 · Blanco y negro</title></circle>
+<circle cx="594.3" cy="397.1" r="4.3" fill="#8a8a8a"><title>R17-03 · Blanco y negro</title></circle>
+<circle cx="594.3" cy="375.7" r="4.3" fill="#8a8a8a"><title>R17-04 · Blanco y negro</title></circle>
+<circle cx="581.9" cy="375.7" r="4.3" fill="#8a8a8a"><title>R17-05 · Blanco y negro</title></circle>
+<circle cx="606.7" cy="375.7" r="4.3" fill="#8a8a8a"><title>R17-06 · Blanco y negro</title></circle>
+<circle cx="606.7" cy="397.1" r="4.3" fill="#8a8a8a"><title>R17-07 · Blanco y negro</title></circle>
+<circle cx="581.9" cy="397.1" r="4.3" fill="#8a8a8a"><title>R17-08 · Blanco y negro</title></circle>
+<circle cx="575.7" cy="386.4" r="4.3" fill="#8a8a8a"><title>R17-09 · Blanco y negro</title></circle>
+<circle cx="612.9" cy="386.4" r="4.3" fill="#8a8a8a"><title>R17-10 · Blanco y negro</title></circle>
+<circle cx="619.1" cy="397.1" r="4.3" fill="#8a8a8a"><title>R17-11 · Blanco y negro</title></circle>
+<circle cx="569.5" cy="397.1" r="4.3" fill="#8a8a8a"><title>R17-12 · Blanco y negro</title></circle>
+<circle cx="588.1" cy="364.9" r="4.3" fill="#8a8a8a"><title>R17-13 · Blanco y negro</title></circle>
+<circle cx="600.5" cy="364.9" r="4.3" fill="#8a8a8a"><title>R17-14 · Blanco y negro</title></circle>
+<circle cx="600.5" cy="407.9" r="4.3" fill="#8a8a8a"><title>R17-15 · Blanco y negro</title></circle>
+<circle cx="588.1" cy="407.9" r="4.3" fill="#8a8a8a"><title>R17-16 · Blanco y negro</title></circle>
+<circle cx="594.3" cy="418.6" r="4.3" fill="#8a8a8a"><title>R17-17 · Blanco y negro</title></circle>
+<circle cx="594.3" cy="354.2" r="4.3" fill="#8a8a8a"><title>R17-18 · Blanco y negro</title></circle>
+<circle cx="619.1" cy="375.7" r="4.3" fill="#8a8a8a"><title>R17-19 · Blanco y negro</title></circle>
+<circle cx="569.5" cy="375.7" r="4.3" fill="#8a8a8a"><title>R17-20 · Blanco y negro</title></circle>
+<circle cx="575.7" cy="364.9" r="4.3" fill="#8a8a8a"><title>R17-21 · Blanco y negro</title></circle>
+<circle cx="612.9" cy="364.9" r="4.3" fill="#8a8a8a"><title>R17-22 · Blanco y negro</title></circle>
+<circle cx="612.9" cy="407.9" r="4.3" fill="#8a8a8a"><title>R17-23 · Blanco y negro</title></circle>
+<circle cx="575.7" cy="407.9" r="4.3" fill="#8a8a8a"><title>R17-24 · Blanco y negro</title></circle>
+<circle cx="563.3" cy="407.9" r="4.3" fill="#8a8a8a"><title>R17-25 · Blanco y negro</title></circle>
+<circle cx="563.3" cy="364.9" r="4.3" fill="#8a8a8a"><title>R17-26 · Blanco y negro</title></circle>
+<circle cx="625.3" cy="364.9" r="4.3" fill="#8a8a8a"><title>R17-27 · Blanco y negro</title></circle>
+<circle cx="625.3" cy="407.9" r="4.3" fill="#8a8a8a"><title>R17-28 · Blanco y negro</title></circle>
+<circle cx="563.3" cy="386.4" r="4.3" fill="#8a8a8a"><title>R17-29 · Blanco y negro</title></circle>
+<circle cx="557.1" cy="375.7" r="4.3" fill="#8a8a8a"><title>R17-30 · Blanco y negro</title></circle>
+<circle cx="625.3" cy="386.4" r="4.3" fill="#8a8a8a"><title>R17-31 · Blanco y negro</title></circle>
+<circle cx="631.5" cy="397.1" r="4.3" fill="#8a8a8a"><title>R17-32 · Blanco y negro</title></circle>
+<text x="594.3" y="340.57599999999996" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R17</text></g>
+<g><title>R05 · Ilford XP2 400&#10;Bangkok y Ko Lanta, abr 2024 · 29 fotos</title>
+<circle cx="205.8" cy="385.8" r="45.818" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="199.6" cy="385.8" r="4.3" fill="#8a8a8a"><title>R05-01 · Blanco y negro</title></circle>
+<circle cx="212.0" cy="385.8" r="4.3" fill="#8a8a8a"><title>R05-02 · Blanco y negro</title></circle>
+<circle cx="205.8" cy="396.5" r="4.3" fill="#8a8a8a"><title>R05-03 · Blanco y negro</title></circle>
+<circle cx="205.8" cy="375.1" r="4.3" fill="#8a8a8a"><title>R05-04 · Blanco y negro</title></circle>
+<circle cx="193.4" cy="375.1" r="4.3" fill="#8a8a8a"><title>R05-05 · Blanco y negro</title></circle>
+<circle cx="218.2" cy="375.1" r="4.3" fill="#8a8a8a"><title>R05-06 · Blanco y negro</title></circle>
+<circle cx="218.2" cy="396.5" r="4.3" fill="#8a8a8a"><title>R05-07 · Blanco y negro</title></circle>
+<circle cx="193.4" cy="396.5" r="4.3" fill="#8a8a8a"><title>R05-08 · Blanco y negro</title></circle>
+<circle cx="187.2" cy="385.8" r="4.3" fill="#8a8a8a"><title>R05-09 · Blanco y negro</title></circle>
+<circle cx="224.4" cy="385.8" r="4.3" fill="#8a8a8a"><title>R05-10 · Blanco y negro</title></circle>
+<circle cx="230.6" cy="396.5" r="4.3" fill="#8a8a8a"><title>R05-11 · Blanco y negro</title></circle>
+<circle cx="181.0" cy="396.5" r="4.3" fill="#8a8a8a"><title>R05-12 · Blanco y negro</title></circle>
+<circle cx="199.6" cy="364.3" r="4.3" fill="#8a8a8a"><title>R05-13 · Blanco y negro</title></circle>
+<circle cx="212.0" cy="364.3" r="4.3" fill="#8a8a8a"><title>R05-14 · Blanco y negro</title></circle>
+<circle cx="212.0" cy="407.3" r="4.3" fill="#8a8a8a"><title>R05-16 · Blanco y negro</title></circle>
+<circle cx="199.6" cy="407.3" r="4.3" fill="#8a8a8a"><title>R05-17 · Blanco y negro</title></circle>
+<circle cx="205.8" cy="418.0" r="4.3" fill="#8a8a8a"><title>R05-18 · Blanco y negro</title></circle>
+<circle cx="205.8" cy="353.6" r="4.3" fill="#8a8a8a"><title>R05-19 · Blanco y negro</title></circle>
+<circle cx="230.6" cy="375.1" r="4.3" fill="#8a8a8a"><title>R05-21 · Blanco y negro</title></circle>
+<circle cx="181.0" cy="375.1" r="4.3" fill="#8a8a8a"><title>R05-22 · Blanco y negro</title></circle>
+<circle cx="187.2" cy="364.3" r="4.3" fill="#8a8a8a"><title>R05-23 · Blanco y negro</title></circle>
+<circle cx="224.4" cy="364.3" r="4.3" fill="#8a8a8a"><title>R05-24 · Blanco y negro</title></circle>
+<circle cx="224.4" cy="407.3" r="4.3" fill="#8a8a8a"><title>R05-25 · Blanco y negro</title></circle>
+<circle cx="187.2" cy="407.3" r="4.3" fill="#8a8a8a"><title>R05-26 · Blanco y negro</title></circle>
+<circle cx="174.8" cy="407.3" r="4.3" fill="#8a8a8a"><title>R05-27 · Blanco y negro</title></circle>
+<circle cx="174.8" cy="364.3" r="4.3" fill="#8a8a8a"><title>R05-28 · Blanco y negro</title></circle>
+<circle cx="236.8" cy="364.3" r="4.3" fill="#8a8a8a"><title>R05-29 · Blanco y negro</title></circle>
+<circle cx="236.8" cy="407.3" r="4.3" fill="#8a8a8a"><title>R05-30 · Blanco y negro</title></circle>
+<circle cx="174.8" cy="385.8" r="4.3" fill="#8a8a8a"><title>R05-36 · Blanco y negro</title></circle>
+<text x="205.8" y="340.982" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R05</text></g>
+<g><title>R01 · QuickSnap&#10;Green Island, nov 2023 · 27 fotos</title>
+<circle cx="352.0" cy="135.1" r="45.818" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="345.8" cy="135.1" r="4.3" fill="#c9bfb2"><title>R01-00 · Neutro</title></circle>
+<circle cx="358.2" cy="135.1" r="4.3" fill="#c9bfb2"><title>R01-01 · Neutro</title></circle>
+<circle cx="352.0" cy="145.8" r="4.3" fill="#c9bfb2"><title>R01-02 · Neutro</title></circle>
+<circle cx="352.0" cy="124.4" r="4.3" fill="#2bb3b1"><title>R01-03 · Cian / turquesa</title></circle>
+<circle cx="339.6" cy="124.4" r="4.3" fill="#2f6fd6"><title>R01-04 · Azul</title></circle>
+<circle cx="364.4" cy="124.4" r="4.3" fill="#2bb3b1"><title>R01-05 · Cian / turquesa</title></circle>
+<circle cx="364.4" cy="145.8" r="4.3" fill="#2bb3b1"><title>R01-06 · Cian / turquesa</title></circle>
+<circle cx="339.6" cy="145.8" r="4.3" fill="#2bb3b1"><title>R01-07 · Cian / turquesa</title></circle>
+<circle cx="333.4" cy="135.1" r="4.3" fill="#c9bfb2"><title>R01-08 · Neutro</title></circle>
+<circle cx="370.6" cy="135.1" r="4.3" fill="#d62828"><title>R01-09 · Rojo</title></circle>
+<circle cx="376.8" cy="145.8" r="4.3" fill="#e9c46a"><title>R01-10 · Amarillo</title></circle>
+<circle cx="327.2" cy="145.8" r="4.3" fill="#e07a1f"><title>R01-11 · Naranja / tierra</title></circle>
+<circle cx="345.8" cy="113.6" r="4.3" fill="#2f6fd6"><title>R01-12 · Azul</title></circle>
+<circle cx="358.2" cy="113.6" r="4.3" fill="#2f6fd6"><title>R01-13 · Azul</title></circle>
+<circle cx="358.2" cy="156.6" r="4.3" fill="#2bb3b1"><title>R01-14 · Cian / turquesa</title></circle>
+<circle cx="345.8" cy="156.6" r="4.3" fill="#2bb3b1"><title>R01-15 · Cian / turquesa</title></circle>
+<circle cx="352.0" cy="167.3" r="4.3" fill="#2bb3b1"><title>R01-16 · Cian / turquesa</title></circle>
+<circle cx="352.0" cy="102.9" r="4.3" fill="#2bb3b1"><title>R01-17 · Cian / turquesa</title></circle>
+<circle cx="376.8" cy="124.4" r="4.3" fill="#2bb3b1"><title>R01-18 · Cian / turquesa</title></circle>
+<circle cx="327.2" cy="124.4" r="4.3" fill="#2bb3b1"><title>R01-19 · Cian / turquesa</title></circle>
+<circle cx="333.4" cy="113.6" r="4.3" fill="#2bb3b1"><title>R01-20 · Cian / turquesa</title></circle>
+<circle cx="370.6" cy="113.6" r="4.3" fill="#2bb3b1"><title>R01-21 · Cian / turquesa</title></circle>
+<circle cx="370.6" cy="156.6" r="4.3" fill="#2bb3b1"><title>R01-22 · Cian / turquesa</title></circle>
+<circle cx="333.4" cy="156.6" r="4.3" fill="#c9bfb2"><title>R01-23 · Neutro</title></circle>
+<circle cx="321.0" cy="156.6" r="4.3" fill="#2f6fd6"><title>R01-24 · Azul</title></circle>
+<circle cx="321.0" cy="113.6" r="4.3" fill="#c9bfb2"><title>R01-25 · Neutro</title></circle>
+<circle cx="383.0" cy="113.6" r="4.3" fill="#2bb3b1"><title>R01-26 · Cian / turquesa</title></circle>
+<text x="352.0" y="90.282" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R01</text></g>
+<g><title>R11 · Ilford XP2 400&#10;Montevideo, ago 2025 · 25 fotos</title>
+<circle cx="447.2" cy="140.8" r="40.911" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="447.2" cy="140.8" r="4.3" fill="#8a8a8a"><title>R11-01 · Blanco y negro</title></circle>
+<circle cx="459.6" cy="140.8" r="4.3" fill="#8a8a8a"><title>R11-02 · Blanco y negro</title></circle>
+<circle cx="453.4" cy="151.5" r="4.3" fill="#8a8a8a"><title>R11-03 · Blanco y negro</title></circle>
+<circle cx="453.4" cy="130.1" r="4.3" fill="#8a8a8a"><title>R11-04 · Blanco y negro</title></circle>
+<circle cx="441.0" cy="130.1" r="4.3" fill="#8a8a8a"><title>R11-05 · Blanco y negro</title></circle>
+<circle cx="465.8" cy="130.1" r="4.3" fill="#8a8a8a"><title>R11-06 · Blanco y negro</title></circle>
+<circle cx="465.8" cy="151.5" r="4.3" fill="#8a8a8a"><title>R11-07 · Blanco y negro</title></circle>
+<circle cx="441.0" cy="151.5" r="4.3" fill="#8a8a8a"><title>R11-08 · Blanco y negro</title></circle>
+<circle cx="434.8" cy="140.8" r="4.3" fill="#8a8a8a"><title>R11-09 · Blanco y negro</title></circle>
+<circle cx="472.0" cy="140.8" r="4.3" fill="#8a8a8a"><title>R11-10 · Blanco y negro</title></circle>
+<circle cx="478.2" cy="151.5" r="4.3" fill="#8a8a8a"><title>R11-11 · Blanco y negro</title></circle>
+<circle cx="428.6" cy="151.5" r="4.3" fill="#8a8a8a"><title>R11-12 · Blanco y negro</title></circle>
+<circle cx="447.2" cy="119.3" r="4.3" fill="#8a8a8a"><title>R11-13 · Blanco y negro</title></circle>
+<circle cx="459.6" cy="119.3" r="4.3" fill="#8a8a8a"><title>R11-14 · Blanco y negro</title></circle>
+<circle cx="459.6" cy="162.3" r="4.3" fill="#8a8a8a"><title>R11-15 · Blanco y negro</title></circle>
+<circle cx="447.2" cy="162.3" r="4.3" fill="#8a8a8a"><title>R11-16 · Blanco y negro</title></circle>
+<circle cx="453.4" cy="173.0" r="4.3" fill="#8a8a8a"><title>R11-17 · Blanco y negro</title></circle>
+<circle cx="453.4" cy="108.6" r="4.3" fill="#8a8a8a"><title>R11-18 · Blanco y negro</title></circle>
+<circle cx="478.2" cy="130.1" r="4.3" fill="#8a8a8a"><title>R11-19 · Blanco y negro</title></circle>
+<circle cx="428.6" cy="130.1" r="4.3" fill="#8a8a8a"><title>R11-20 · Blanco y negro</title></circle>
+<circle cx="434.8" cy="119.3" r="4.3" fill="#8a8a8a"><title>R11-21 · Blanco y negro</title></circle>
+<circle cx="472.0" cy="119.3" r="4.3" fill="#8a8a8a"><title>R11-22 · Blanco y negro</title></circle>
+<circle cx="472.0" cy="162.3" r="4.3" fill="#8a8a8a"><title>R11-23 · Blanco y negro</title></circle>
+<circle cx="434.8" cy="162.3" r="4.3" fill="#8a8a8a"><title>R11-24 · Blanco y negro</title></circle>
+<circle cx="422.4" cy="162.3" r="4.3" fill="#8a8a8a"><title>R11-25 · Blanco y negro</title></circle>
+<text x="447.2" y="100.88900000000001" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R11</text></g>
+<g><title>R20 · Kodak UltraMax 400&#10;CABA, jun-jul 2026 · 25 fotos</title>
+<circle cx="447.2" cy="467.2" r="40.911" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="447.2" cy="467.2" r="4.3" fill="#e07a1f"><title>R20-01 · Naranja / tierra</title></circle>
+<circle cx="459.6" cy="467.2" r="4.3" fill="#e07a1f"><title>R20-02 · Naranja / tierra</title></circle>
+<circle cx="453.4" cy="477.9" r="4.3" fill="#e07a1f"><title>R20-03 · Naranja / tierra</title></circle>
+<circle cx="453.4" cy="456.5" r="4.3" fill="#e07a1f"><title>R20-04 · Naranja / tierra</title></circle>
+<circle cx="441.0" cy="456.5" r="4.3" fill="#c9bfb2"><title>R20-05 · Neutro</title></circle>
+<circle cx="465.8" cy="456.5" r="4.3" fill="#4f9d4a"><title>R20-06 · Verde</title></circle>
+<circle cx="465.8" cy="477.9" r="4.3" fill="#e07a1f"><title>R20-07 · Naranja / tierra</title></circle>
+<circle cx="441.0" cy="477.9" r="4.3" fill="#e07a1f"><title>R20-08 · Naranja / tierra</title></circle>
+<circle cx="434.8" cy="467.2" r="4.3" fill="#d62828"><title>R20-09 · Rojo</title></circle>
+<circle cx="472.0" cy="467.2" r="4.3" fill="#e07a1f"><title>R20-10 · Naranja / tierra</title></circle>
+<circle cx="478.2" cy="477.9" r="4.3" fill="#e07a1f"><title>R20-11 · Naranja / tierra</title></circle>
+<circle cx="428.6" cy="477.9" r="4.3" fill="#e07a1f"><title>R20-12 · Naranja / tierra</title></circle>
+<circle cx="447.2" cy="445.7" r="4.3" fill="#e07a1f"><title>R20-13 · Naranja / tierra</title></circle>
+<circle cx="459.6" cy="445.7" r="4.3" fill="#e07a1f"><title>R20-14 · Naranja / tierra</title></circle>
+<circle cx="459.6" cy="488.7" r="4.3" fill="#d62828"><title>R20-15 · Rojo</title></circle>
+<circle cx="447.2" cy="488.7" r="4.3" fill="#e07a1f"><title>R20-16 · Naranja / tierra</title></circle>
+<circle cx="453.4" cy="499.4" r="4.3" fill="#e07a1f"><title>R20-17 · Naranja / tierra</title></circle>
+<circle cx="453.4" cy="435.0" r="4.3" fill="#e07a1f"><title>R20-18 · Naranja / tierra</title></circle>
+<circle cx="478.2" cy="456.5" r="4.3" fill="#e07a1f"><title>R20-19 · Naranja / tierra</title></circle>
+<circle cx="428.6" cy="456.5" r="4.3" fill="#e07a1f"><title>R20-20 · Naranja / tierra</title></circle>
+<circle cx="434.8" cy="445.7" r="4.3" fill="#e07a1f"><title>R20-21 · Naranja / tierra</title></circle>
+<circle cx="472.0" cy="445.7" r="4.3" fill="#2f6fd6"><title>R20-22 · Azul</title></circle>
+<circle cx="472.0" cy="488.7" r="4.3" fill="#4f9d4a"><title>R20-23 · Verde</title></circle>
+<circle cx="434.8" cy="488.7" r="4.3" fill="#e07a1f"><title>R20-24 · Naranja / tierra</title></circle>
+<circle cx="422.4" cy="488.7" r="4.3" fill="#e07a1f"><title>R20-25 · Naranja / tierra</title></circle>
+<text x="447.2" y="427.289" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R20</text></g>
+<g><title>R04 · Fuji 100&#10;Ko Lanta, abr 2024 · 24 fotos</title>
+<circle cx="351.9" cy="466.5" r="40.32" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="345.7" cy="466.5" r="4.3" fill="#2f6fd6"><title>R04-01 · Azul</title></circle>
+<circle cx="358.1" cy="466.5" r="4.3" fill="#2bb3b1"><title>R04-02 · Cian / turquesa</title></circle>
+<circle cx="351.9" cy="477.2" r="4.3" fill="#e07a1f"><title>R04-03 · Naranja / tierra</title></circle>
+<circle cx="351.9" cy="455.8" r="4.3" fill="#2bb3b1"><title>R04-04 · Cian / turquesa</title></circle>
+<circle cx="339.5" cy="455.8" r="4.3" fill="#2f6fd6"><title>R04-05 · Azul</title></circle>
+<circle cx="364.3" cy="455.8" r="4.3" fill="#2bb3b1"><title>R04-06 · Cian / turquesa</title></circle>
+<circle cx="364.3" cy="477.2" r="4.3" fill="#2f6fd6"><title>R04-07 · Azul</title></circle>
+<circle cx="339.5" cy="477.2" r="4.3" fill="#4f9d4a"><title>R04-08 · Verde</title></circle>
+<circle cx="333.3" cy="466.5" r="4.3" fill="#2bb3b1"><title>R04-09 · Cian / turquesa</title></circle>
+<circle cx="370.5" cy="466.5" r="4.3" fill="#2f6fd6"><title>R04-10 · Azul</title></circle>
+<circle cx="376.7" cy="477.2" r="4.3" fill="#2f6fd6"><title>R04-11 · Azul</title></circle>
+<circle cx="327.1" cy="477.2" r="4.3" fill="#2f6fd6"><title>R04-12 · Azul</title></circle>
+<circle cx="345.7" cy="445.0" r="4.3" fill="#2f6fd6"><title>R04-13 · Azul</title></circle>
+<circle cx="358.1" cy="445.0" r="4.3" fill="#2f6fd6"><title>R04-14 · Azul</title></circle>
+<circle cx="358.1" cy="488.0" r="4.3" fill="#2bb3b1"><title>R04-15 · Cian / turquesa</title></circle>
+<circle cx="345.7" cy="488.0" r="4.3" fill="#2bb3b1"><title>R04-16 · Cian / turquesa</title></circle>
+<circle cx="351.9" cy="498.7" r="4.3" fill="#e07a1f"><title>R04-17 · Naranja / tierra</title></circle>
+<circle cx="351.9" cy="434.3" r="4.3" fill="#2bb3b1"><title>R04-18 · Cian / turquesa</title></circle>
+<circle cx="376.7" cy="455.8" r="4.3" fill="#2bb3b1"><title>R04-19 · Cian / turquesa</title></circle>
+<circle cx="327.1" cy="455.8" r="4.3" fill="#2bb3b1"><title>R04-20 · Cian / turquesa</title></circle>
+<circle cx="333.3" cy="445.0" r="4.3" fill="#4f9d4a"><title>R04-21 · Verde</title></circle>
+<circle cx="370.5" cy="445.0" r="4.3" fill="#2f6fd6"><title>R04-22 · Azul</title></circle>
+<circle cx="370.5" cy="488.0" r="4.3" fill="#2f6fd6"><title>R04-23 · Azul</title></circle>
+<circle cx="333.3" cy="488.0" r="4.3" fill="#2bb3b1"><title>R04-24 · Cian / turquesa</title></circle>
+<text x="351.9" y="427.18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R04</text></g>
+<g><title>R08 · Ilford Vintage Tone 400&#10;Tokio, nov 2024 · 24 fotos</title>
+<circle cx="398.5" cy="536.8" r="40.32" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="392.3" cy="536.8" r="4.3" fill="#8a8a8a"><title>R08-03 · Blanco y negro</title></circle>
+<circle cx="404.7" cy="536.8" r="4.3" fill="#8a8a8a"><title>R08-04 · Blanco y negro</title></circle>
+<circle cx="398.5" cy="547.5" r="4.3" fill="#8a8a8a"><title>R08-05 · Blanco y negro</title></circle>
+<circle cx="398.5" cy="526.1" r="4.3" fill="#8a8a8a"><title>R08-06 · Blanco y negro</title></circle>
+<circle cx="386.1" cy="526.1" r="4.3" fill="#8a8a8a"><title>R08-07 · Blanco y negro</title></circle>
+<circle cx="410.9" cy="526.1" r="4.3" fill="#8a8a8a"><title>R08-08 · Blanco y negro</title></circle>
+<circle cx="410.9" cy="547.5" r="4.3" fill="#8a8a8a"><title>R08-09 · Blanco y negro</title></circle>
+<circle cx="386.1" cy="547.5" r="4.3" fill="#8a8a8a"><title>R08-10 · Blanco y negro</title></circle>
+<circle cx="379.9" cy="536.8" r="4.3" fill="#8a8a8a"><title>R08-11 · Blanco y negro</title></circle>
+<circle cx="417.1" cy="536.8" r="4.3" fill="#8a8a8a"><title>R08-12 · Blanco y negro</title></circle>
+<circle cx="423.3" cy="547.5" r="4.3" fill="#8a8a8a"><title>R08-13 · Blanco y negro</title></circle>
+<circle cx="373.7" cy="547.5" r="4.3" fill="#8a8a8a"><title>R08-14 · Blanco y negro</title></circle>
+<circle cx="392.3" cy="515.3" r="4.3" fill="#8a8a8a"><title>R08-15 · Blanco y negro</title></circle>
+<circle cx="404.7" cy="515.3" r="4.3" fill="#8a8a8a"><title>R08-16 · Blanco y negro</title></circle>
+<circle cx="404.7" cy="558.3" r="4.3" fill="#8a8a8a"><title>R08-17 · Blanco y negro</title></circle>
+<circle cx="392.3" cy="558.3" r="4.3" fill="#8a8a8a"><title>R08-18 · Blanco y negro</title></circle>
+<circle cx="398.5" cy="569.0" r="4.3" fill="#8a8a8a"><title>R08-19 · Blanco y negro</title></circle>
+<circle cx="398.5" cy="504.6" r="4.3" fill="#8a8a8a"><title>R08-20 · Blanco y negro</title></circle>
+<circle cx="423.3" cy="526.1" r="4.3" fill="#8a8a8a"><title>R08-21 · Blanco y negro</title></circle>
+<circle cx="373.7" cy="526.1" r="4.3" fill="#8a8a8a"><title>R08-22 · Blanco y negro</title></circle>
+<circle cx="379.9" cy="515.3" r="4.3" fill="#8a8a8a"><title>R08-23 · Blanco y negro</title></circle>
+<circle cx="417.1" cy="515.3" r="4.3" fill="#8a8a8a"><title>R08-24 · Blanco y negro</title></circle>
+<circle cx="417.1" cy="558.3" r="4.3" fill="#8a8a8a"><title>R08-25 · Blanco y negro</title></circle>
+<circle cx="379.9" cy="558.3" r="4.3" fill="#8a8a8a"><title>R08-26 · Blanco y negro</title></circle>
+<text x="398.5" y="497.47999999999996" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R08</text></g>
+<g><title>R10 · Kodak UltraMax 400&#10;CABA, abr 2025 · 24 fotos</title>
+<circle cx="408.5" cy="65.2" r="40.32" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="402.3" cy="65.2" r="4.3" fill="#e07a1f"><title>R10-01 · Naranja / tierra</title></circle>
+<circle cx="414.7" cy="65.2" r="4.3" fill="#e07a1f"><title>R10-02 · Naranja / tierra</title></circle>
+<circle cx="408.5" cy="75.9" r="4.3" fill="#e07a1f"><title>R10-03 · Naranja / tierra</title></circle>
+<circle cx="408.5" cy="54.5" r="4.3" fill="#e07a1f"><title>R10-04 · Naranja / tierra</title></circle>
+<circle cx="396.1" cy="54.5" r="4.3" fill="#e07a1f"><title>R10-05 · Naranja / tierra</title></circle>
+<circle cx="420.9" cy="54.5" r="4.3" fill="#e07a1f"><title>R10-06 · Naranja / tierra</title></circle>
+<circle cx="420.9" cy="75.9" r="4.3" fill="#e07a1f"><title>R10-07 · Naranja / tierra</title></circle>
+<circle cx="396.1" cy="75.9" r="4.3" fill="#e07a1f"><title>R10-08 · Naranja / tierra</title></circle>
+<circle cx="389.9" cy="65.2" r="4.3" fill="#4f9d4a"><title>R10-09 · Verde</title></circle>
+<circle cx="427.1" cy="65.2" r="4.3" fill="#e07a1f"><title>R10-10 · Naranja / tierra</title></circle>
+<circle cx="433.3" cy="75.9" r="4.3" fill="#2bb3b1"><title>R10-11 · Cian / turquesa</title></circle>
+<circle cx="383.7" cy="75.9" r="4.3" fill="#4f9d4a"><title>R10-12 · Verde</title></circle>
+<circle cx="402.3" cy="43.7" r="4.3" fill="#e07a1f"><title>R10-13 · Naranja / tierra</title></circle>
+<circle cx="414.7" cy="43.7" r="4.3" fill="#e07a1f"><title>R10-14 · Naranja / tierra</title></circle>
+<circle cx="414.7" cy="86.7" r="4.3" fill="#4f9d4a"><title>R10-15 · Verde</title></circle>
+<circle cx="402.3" cy="86.7" r="4.3" fill="#2bb3b1"><title>R10-16 · Cian / turquesa</title></circle>
+<circle cx="408.5" cy="97.4" r="4.3" fill="#e07a1f"><title>R10-17 · Naranja / tierra</title></circle>
+<circle cx="408.5" cy="33.0" r="4.3" fill="#e07a1f"><title>R10-18 · Naranja / tierra</title></circle>
+<circle cx="433.3" cy="54.5" r="4.3" fill="#c9bfb2"><title>R10-19 · Neutro</title></circle>
+<circle cx="383.7" cy="54.5" r="4.3" fill="#2bb3b1"><title>R10-20 · Cian / turquesa</title></circle>
+<circle cx="389.9" cy="43.7" r="4.3" fill="#e9c46a"><title>R10-21 · Amarillo</title></circle>
+<circle cx="427.1" cy="43.7" r="4.3" fill="#e07a1f"><title>R10-22 · Naranja / tierra</title></circle>
+<circle cx="427.1" cy="86.7" r="4.3" fill="#e9c46a"><title>R10-23 · Amarillo</title></circle>
+<circle cx="389.9" cy="86.7" r="4.3" fill="#e07a1f"><title>R10-24 · Naranja / tierra</title></circle>
+<text x="408.5" y="25.880000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R10</text></g>
+<g><title>R12 · Kodak UltraMax 400&#10;Tigre y CABA, oct 2025 · 24 fotos</title>
+<circle cx="587.9" cy="219.0" r="40.32" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="581.7" cy="219.0" r="4.3" fill="#e07a1f"><title>R12-01 · Naranja / tierra</title></circle>
+<circle cx="594.1" cy="219.0" r="4.3" fill="#e07a1f"><title>R12-02 · Naranja / tierra</title></circle>
+<circle cx="587.9" cy="229.7" r="4.3" fill="#4f9d4a"><title>R12-03 · Verde</title></circle>
+<circle cx="587.9" cy="208.3" r="4.3" fill="#e07a1f"><title>R12-04 · Naranja / tierra</title></circle>
+<circle cx="575.5" cy="208.3" r="4.3" fill="#e07a1f"><title>R12-05 · Naranja / tierra</title></circle>
+<circle cx="600.3" cy="208.3" r="4.3" fill="#e07a1f"><title>R12-06 · Naranja / tierra</title></circle>
+<circle cx="600.3" cy="229.7" r="4.3" fill="#e07a1f"><title>R12-07 · Naranja / tierra</title></circle>
+<circle cx="575.5" cy="229.7" r="4.3" fill="#e07a1f"><title>R12-08 · Naranja / tierra</title></circle>
+<circle cx="569.3" cy="219.0" r="4.3" fill="#4f9d4a"><title>R12-09 · Verde</title></circle>
+<circle cx="606.5" cy="219.0" r="4.3" fill="#e07a1f"><title>R12-10 · Naranja / tierra</title></circle>
+<circle cx="612.7" cy="229.7" r="4.3" fill="#e07a1f"><title>R12-11 · Naranja / tierra</title></circle>
+<circle cx="563.1" cy="229.7" r="4.3" fill="#e07a1f"><title>R12-12 · Naranja / tierra</title></circle>
+<circle cx="581.7" cy="197.5" r="4.3" fill="#e07a1f"><title>R12-13 · Naranja / tierra</title></circle>
+<circle cx="594.1" cy="197.5" r="4.3" fill="#2bb3b1"><title>R12-14 · Cian / turquesa</title></circle>
+<circle cx="594.1" cy="240.5" r="4.3" fill="#e07a1f"><title>R12-15 · Naranja / tierra</title></circle>
+<circle cx="581.7" cy="240.5" r="4.3" fill="#4f9d4a"><title>R12-16 · Verde</title></circle>
+<circle cx="587.9" cy="251.2" r="4.3" fill="#e07a1f"><title>R12-17 · Naranja / tierra</title></circle>
+<circle cx="587.9" cy="186.8" r="4.3" fill="#4f9d4a"><title>R12-18 · Verde</title></circle>
+<circle cx="612.7" cy="208.3" r="4.3" fill="#c9bfb2"><title>R12-19 · Neutro</title></circle>
+<circle cx="563.1" cy="208.3" r="4.3" fill="#c9bfb2"><title>R12-20 · Neutro</title></circle>
+<circle cx="569.3" cy="197.5" r="4.3" fill="#e07a1f"><title>R12-21 · Naranja / tierra</title></circle>
+<circle cx="606.5" cy="197.5" r="4.3" fill="#e07a1f"><title>R12-22 · Naranja / tierra</title></circle>
+<circle cx="606.5" cy="240.5" r="4.3" fill="#e07a1f"><title>R12-23 · Naranja / tierra</title></circle>
+<circle cx="569.3" cy="240.5" r="4.3" fill="#e07a1f"><title>R12-24 · Naranja / tierra</title></circle>
+<text x="587.9" y="179.68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R12</text></g>
+<g><title>R21 · Kodak Vision3 500T&#10;CABA, jul 2026 · 24 fotos</title>
+<circle cx="211.2" cy="219.0" r="40.32" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="205.0" cy="219.0" r="4.3" fill="#e07a1f"><title>R21-01 · Naranja / tierra</title></circle>
+<circle cx="217.4" cy="219.0" r="4.3" fill="#2f6fd6"><title>R21-02 · Azul</title></circle>
+<circle cx="211.2" cy="229.7" r="4.3" fill="#e07a1f"><title>R21-03 · Naranja / tierra</title></circle>
+<circle cx="211.2" cy="208.3" r="4.3" fill="#4f9d4a"><title>R21-04 · Verde</title></circle>
+<circle cx="198.8" cy="208.3" r="4.3" fill="#e07a1f"><title>R21-05 · Naranja / tierra</title></circle>
+<circle cx="223.6" cy="208.3" r="4.3" fill="#e07a1f"><title>R21-06 · Naranja / tierra</title></circle>
+<circle cx="223.6" cy="229.7" r="4.3" fill="#e9c46a"><title>R21-07 · Amarillo</title></circle>
+<circle cx="198.8" cy="229.7" r="4.3" fill="#e07a1f"><title>R21-08 · Naranja / tierra</title></circle>
+<circle cx="192.6" cy="219.0" r="4.3" fill="#e07a1f"><title>R21-09 · Naranja / tierra</title></circle>
+<circle cx="229.8" cy="219.0" r="4.3" fill="#e07a1f"><title>R21-10 · Naranja / tierra</title></circle>
+<circle cx="236.0" cy="229.7" r="4.3" fill="#d62828"><title>R21-11 · Rojo</title></circle>
+<circle cx="186.4" cy="229.7" r="4.3" fill="#e07a1f"><title>R21-12 · Naranja / tierra</title></circle>
+<circle cx="205.0" cy="197.5" r="4.3" fill="#e07a1f"><title>R21-13 · Naranja / tierra</title></circle>
+<circle cx="217.4" cy="197.5" r="4.3" fill="#2f6fd6"><title>R21-14 · Azul</title></circle>
+<circle cx="217.4" cy="240.5" r="4.3" fill="#e9c46a"><title>R21-15 · Amarillo</title></circle>
+<circle cx="205.0" cy="240.5" r="4.3" fill="#e07a1f"><title>R21-16 · Naranja / tierra</title></circle>
+<circle cx="211.2" cy="251.2" r="4.3" fill="#4f9d4a"><title>R21-17 · Verde</title></circle>
+<circle cx="211.2" cy="186.8" r="4.3" fill="#e9c46a"><title>R21-18 · Amarillo</title></circle>
+<circle cx="236.0" cy="208.3" r="4.3" fill="#2f6fd6"><title>R21-19 · Azul</title></circle>
+<circle cx="186.4" cy="208.3" r="4.3" fill="#e07a1f"><title>R21-20 · Naranja / tierra</title></circle>
+<circle cx="192.6" cy="197.5" r="4.3" fill="#d62828"><title>R21-21 · Rojo</title></circle>
+<circle cx="229.8" cy="197.5" r="4.3" fill="#e9c46a"><title>R21-22 · Amarillo</title></circle>
+<circle cx="229.8" cy="240.5" r="4.3" fill="#e07a1f"><title>R21-23 · Naranja / tierra</title></circle>
+<circle cx="192.6" cy="240.5" r="4.3" fill="#e07a1f"><title>R21-24 · Naranja / tierra</title></circle>
+<text x="211.2" y="179.68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R21</text></g>
+<g><title>R03 · Fuji 100&#10;Nusa Penida, Vietnam y Chiang Mai, 2024 · 23 fotos</title>
+<circle cx="267.8" cy="474.6" r="40.32" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="261.6" cy="474.6" r="4.3" fill="#4f9d4a"><title>R03-01 · Verde</title></circle>
+<circle cx="274.0" cy="474.6" r="4.3" fill="#e9c46a"><title>R03-02 · Amarillo</title></circle>
+<circle cx="267.8" cy="485.3" r="4.3" fill="#4f9d4a"><title>R03-03 · Verde</title></circle>
+<circle cx="267.8" cy="463.9" r="4.3" fill="#4f9d4a"><title>R03-04 · Verde</title></circle>
+<circle cx="255.4" cy="463.9" r="4.3" fill="#2bb3b1"><title>R03-05 · Cian / turquesa</title></circle>
+<circle cx="280.2" cy="463.9" r="4.3" fill="#e07a1f"><title>R03-06 · Naranja / tierra</title></circle>
+<circle cx="280.2" cy="485.3" r="4.3" fill="#e07a1f"><title>R03-07 · Naranja / tierra</title></circle>
+<circle cx="255.4" cy="485.3" r="4.3" fill="#e9c46a"><title>R03-08 · Amarillo</title></circle>
+<circle cx="249.2" cy="474.6" r="4.3" fill="#e9c46a"><title>R03-09 · Amarillo</title></circle>
+<circle cx="286.4" cy="474.6" r="4.3" fill="#e9c46a"><title>R03-10 · Amarillo</title></circle>
+<circle cx="292.6" cy="485.3" r="4.3" fill="#e9c46a"><title>R03-11 · Amarillo</title></circle>
+<circle cx="243.0" cy="485.3" r="4.3" fill="#2bb3b1"><title>R03-12 · Cian / turquesa</title></circle>
+<circle cx="261.6" cy="453.1" r="4.3" fill="#e07a1f"><title>R03-14 · Naranja / tierra</title></circle>
+<circle cx="274.0" cy="453.1" r="4.3" fill="#2bb3b1"><title>R03-15 · Cian / turquesa</title></circle>
+<circle cx="274.0" cy="496.1" r="4.3" fill="#4f9d4a"><title>R03-16 · Verde</title></circle>
+<circle cx="261.6" cy="496.1" r="4.3" fill="#e9c46a"><title>R03-17 · Amarillo</title></circle>
+<circle cx="267.8" cy="506.8" r="4.3" fill="#2bb3b1"><title>R03-18 · Cian / turquesa</title></circle>
+<circle cx="267.8" cy="442.4" r="4.3" fill="#e07a1f"><title>R03-19 · Naranja / tierra</title></circle>
+<circle cx="292.6" cy="463.9" r="4.3" fill="#2bb3b1"><title>R03-20 · Cian / turquesa</title></circle>
+<circle cx="243.0" cy="463.9" r="4.3" fill="#2f6fd6"><title>R03-21 · Azul</title></circle>
+<circle cx="249.2" cy="453.1" r="4.3" fill="#4f9d4a"><title>R03-22 · Verde</title></circle>
+<circle cx="286.4" cy="453.1" r="4.3" fill="#4f9d4a"><title>R03-23 · Verde</title></circle>
+<circle cx="286.4" cy="496.1" r="4.3" fill="#c9bfb2"><title>R03-24 · Neutro</title></circle>
+<text x="267.8" y="435.28000000000003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R03</text></g>
+<g><title>R02 · Kodak desechable&#10;Cairns, ene 2024 · 22 fotos</title>
+<circle cx="532.0" cy="133.7" r="40.32" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="525.8" cy="133.7" r="4.3" fill="#e07a1f"><title>R02-01 · Naranja / tierra</title></circle>
+<circle cx="538.2" cy="133.7" r="4.3" fill="#e07a1f"><title>R02-02 · Naranja / tierra</title></circle>
+<circle cx="532.0" cy="144.4" r="4.3" fill="#e07a1f"><title>R02-03 · Naranja / tierra</title></circle>
+<circle cx="532.0" cy="123.0" r="4.3" fill="#e07a1f"><title>R02-04 · Naranja / tierra</title></circle>
+<circle cx="519.6" cy="123.0" r="4.3" fill="#e07a1f"><title>R02-05 · Naranja / tierra</title></circle>
+<circle cx="544.4" cy="123.0" r="4.3" fill="#e07a1f"><title>R02-06 · Naranja / tierra</title></circle>
+<circle cx="544.4" cy="144.4" r="4.3" fill="#e07a1f"><title>R02-07 · Naranja / tierra</title></circle>
+<circle cx="519.6" cy="144.4" r="4.3" fill="#2f6fd6"><title>R02-08 · Azul</title></circle>
+<circle cx="513.4" cy="133.7" r="4.3" fill="#e07a1f"><title>R02-09 · Naranja / tierra</title></circle>
+<circle cx="550.6" cy="133.7" r="4.3" fill="#e07a1f"><title>R02-10 · Naranja / tierra</title></circle>
+<circle cx="556.8" cy="144.4" r="4.3" fill="#e07a1f"><title>R02-11 · Naranja / tierra</title></circle>
+<circle cx="507.2" cy="144.4" r="4.3" fill="#c9bfb2"><title>R02-12 · Neutro</title></circle>
+<circle cx="525.8" cy="112.2" r="4.3" fill="#2f6fd6"><title>R02-13 · Azul</title></circle>
+<circle cx="538.2" cy="112.2" r="4.3" fill="#e07a1f"><title>R02-14 · Naranja / tierra</title></circle>
+<circle cx="538.2" cy="155.2" r="4.3" fill="#e07a1f"><title>R02-15 · Naranja / tierra</title></circle>
+<circle cx="525.8" cy="155.2" r="4.3" fill="#2f6fd6"><title>R02-16 · Azul</title></circle>
+<circle cx="532.0" cy="165.9" r="4.3" fill="#2f6fd6"><title>R02-17 · Azul</title></circle>
+<circle cx="532.0" cy="101.5" r="4.3" fill="#2f6fd6"><title>R02-18 · Azul</title></circle>
+<circle cx="556.8" cy="123.0" r="4.3" fill="#4f9d4a"><title>R02-19 · Verde</title></circle>
+<circle cx="507.2" cy="123.0" r="4.3" fill="#e07a1f"><title>R02-20 · Naranja / tierra</title></circle>
+<circle cx="513.4" cy="112.2" r="4.3" fill="#4f9d4a"><title>R02-21 · Verde</title></circle>
+<circle cx="550.6" cy="112.2" r="4.3" fill="#e07a1f"><title>R02-22 · Naranja / tierra</title></circle>
+<text x="532.0" y="94.38" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R02</text></g>
+<g><title>R19 · CineStill 50D&#10;CABA, abr 2026 · 8 fotos</title>
+<circle cx="516.3" cy="462.9" r="24.503" fill="#fff" stroke="#cfcfcf" stroke-width="0.8"/>
+<circle cx="510.1" cy="462.9" r="4.3" fill="#d62828"><title>R19-01 · Rojo</title></circle>
+<circle cx="522.5" cy="462.9" r="4.3" fill="#d62828"><title>R19-02 · Rojo</title></circle>
+<circle cx="516.3" cy="473.6" r="4.3" fill="#d62828"><title>R19-03 · Rojo</title></circle>
+<circle cx="516.3" cy="452.2" r="4.3" fill="#d62828"><title>R19-04 · Rojo</title></circle>
+<circle cx="503.9" cy="452.2" r="4.3" fill="#e07a1f"><title>R19-05 · Naranja / tierra</title></circle>
+<circle cx="528.7" cy="452.2" r="4.3" fill="#d62828"><title>R19-06 · Rojo</title></circle>
+<circle cx="528.7" cy="473.6" r="4.3" fill="#e07a1f"><title>R19-07 · Naranja / tierra</title></circle>
+<circle cx="503.9" cy="473.6" r="4.3" fill="#e07a1f"><title>R19-08 · Naranja / tierra</title></circle>
+<text x="516.3" y="439.397" text-anchor="middle" font-size="9.5" font-weight="700" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke" dominant-baseline="middle">R19</text></g>
+</g>
+<path d="M514.5,247.6 L241,211" stroke="#888" stroke-width="0.8" fill="none"/>
+<text x="235" y="215" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="end">Gran Barrera de Coral</text>
+<text x="235" y="232" font-size="12.5" font-weight="400" fill="#555" text-anchor="end">el cian del mar</text>
+<path d="M370.1,518.0 L241,556" stroke="#888" stroke-width="0.8" fill="none"/>
+<text x="235" y="560" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="end">Blanco y negro</text>
+<text x="235" y="577" font-size="12.5" font-weight="400" fill="#555" text-anchor="end">XP2, T-MAX y Vintage Tone</text>
+<path d="M836.5,319.6 L874,296" stroke="#888" stroke-width="0.8" fill="none"/>
+<text x="880" y="300" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="start">Kodak UltraMax y Gold</text>
+<text x="880" y="317" font-size="12.5" font-weight="400" fill="#555" text-anchor="start">naranja / tierra en casi</text>
+<text x="880" y="334" font-size="12.5" font-weight="400" fill="#555" text-anchor="start">todos los rollos</text>
+<path d="M751.0,590.4 L874,636" stroke="#888" stroke-width="0.8" fill="none"/>
+<text x="880" y="640" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="start">CineStill 50D</text>
+<text x="880" y="657" font-size="12.5" font-weight="400" fill="#555" text-anchor="start">8 fotos, el rollo</text>
+<text x="880" y="674" font-size="12.5" font-weight="400" fill="#555" text-anchor="start">más colorido</text>
+<text x="40" y="772" font-size="12.5" font-weight="700" fill="#1a1a1a">Familia de color predominante de cada foto</text>
+<circle cx="45" cy="796" r="5" fill="#e07a1f"/><text x="55" y="800" font-size="12" fill="#444">Naranja / tierra (234)</text>
+<circle cx="214.2" cy="796" r="5" fill="#8a8a8a"/><text x="224.2" y="800" font-size="12" fill="#444">Blanco y negro (144)</text>
+<circle cx="370.2" cy="796" r="5" fill="#4f9d4a"/><text x="380.2" y="800" font-size="12" fill="#444">Verde (69)</text>
+<circle cx="460.2" cy="796" r="5" fill="#2bb3b1"/><text x="470.2" y="800" font-size="12" fill="#444">Cian / turquesa (67)</text>
+<circle cx="616.2" cy="796" r="5" fill="#2f6fd6"/><text x="626.2" y="800" font-size="12" fill="#444">Azul (47)</text>
+<circle cx="699.6" cy="796" r="5" fill="#e9c46a"/><text x="709.6" y="800" font-size="12" fill="#444">Amarillo (40)</text>
+<circle cx="809.4" cy="796" r="5" fill="#d62828"/><text x="819.4" y="800" font-size="12" fill="#444">Rojo (38)</text>
+<circle cx="892.8" cy="796" r="5" fill="#c9bfb2"/><text x="902.8" y="800" font-size="12" fill="#444">Neutro (28)</text>
+<text x="40" y="826" font-size="10" fill="#999" >Gráfico: circle packing hecho en RAWGraphs. Datos: escaneos propios, análisis de color en Python.</text>
+</svg>
+  </div>
+</section>
+
+<footer class="band">
+  <h3>Datos y métodos</h3>
+  <ul>
+    <li>Fotos: 667 escaneos propios de 23 rollos (2023–2026). Los rollos 1 a 8 se revelaron en Australia; el resto, en Color Station, Buenos Aires.</li>
+    <li>Costos: rollo más revelado y escaneo, expresados en pesos de diciembre de 2026 y ajustados por inflación con el IPC del INDEC. Los rollos comprados en Australia usan precios de referencia de tiendas australianas en dólares australianos, convertidos con el tipo de cambio de febrero de 2025.</li>
+    <li>Color: cada escaneo se clasificó por su familia de color predominante, y cada rollo se resumió en seis colores con k-means (Python).</li>
+    <li>Herramientas: Datawrapper, Tableau Public, Flourish y RAWGraphs. La portada está hecha a mano en HTML y SVG.</li>
+  </ul>
+  <p style="margin-top:14px">Matías Odello · ITBA, Maestría en Ciencia de Datos</p>
+</footer>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+{
+const R=[{"id":"R01","pel":"Fujifilm QuickSnap","cam":"Fujifilm QuickSnap","cs":"QuickSnap","lz":1986,"lug":"Green Island (Cairns)","pais":"Australia","fecha":"nov 2023","anio":2023,"f":27,"c":49538,"cf":1835,"fmt":"35mm","p":[["#62838b",0.289],["#a3b2b1",0.288],["#e2dddb",0.215],["#3a4249",0.105],["#544917",0.065],["#2cafa2",0.037]]},{"id":"R02","pel":"Kodak desechable","cam":"Kodak desechable","cs":"Kodak desech.","lz":null,"lug":"Cairns","pais":"Australia","fecha":"ene 2024","anio":2024,"f":22,"c":48411,"cf":2200,"fmt":"35mm","p":[["#503b23",0.279],["#67624d",0.213],["#2b1b03",0.174],["#c1cedb",0.159],["#6e8382",0.108],["#2a352a",0.066]]},{"id":"R03","pel":"Fuji 100","cam":"Canon Snappy EZ","cs":"Snappy EZ","lz":1988,"lug":"Nusa Penida, Hanoi, Hue, Da Nang y Chiang Mai","pais":"Indonesia / Vietnam / Tailandia","fecha":"mar–abr 2024","anio":2024,"f":23,"c":39337,"cf":1710,"fmt":"35mm","p":[["#201f0e",0.197],["#3f3e27",0.188],["#b8c1c4",0.186],["#4c5d50",0.153],["#80897a",0.139],["#e5e8ee",0.136]]},{"id":"R04","pel":"Fuji 100","cam":"Canon Snappy EZ","cs":"Snappy EZ","lz":1988,"lug":"Ko Lanta","pais":"Tailandia","fecha":"abr 2024","anio":2024,"f":24,"c":39337,"cf":1639,"fmt":"35mm","p":[["#b7cdd7",0.29],["#e2e9ee",0.227],["#7e9598",0.168],["#2f3824",0.125],["#485b4f",0.095],["#141c0e",0.094]]},{"id":"R05","pel":"Ilford XP2 Super 400","cam":"Canon Snappy EZ","cs":"Snappy EZ","lz":1988,"lug":"Bangkok y Ko Lanta","pais":"Tailandia","fecha":"abr 2024","anio":2024,"f":29,"c":40521,"cf":1397,"fmt":"35mm","p":[["#3f3f3f",0.218],["#c2c2c2",0.209],["#e3e3e3",0.175],["#979797",0.164],["#6e6e6e",0.155],["#1d1d1d",0.078]]},{"id":"R06","pel":"Ilford XP2 Super 400","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Mackay, Finch Hatton Gorge y Sydney","pais":"Australia","fecha":"sep–nov 2024","anio":2024,"f":34,"c":40521,"cf":1192,"fmt":"35mm","p":[["#3f3c3c",0.22],["#5c5a58",0.2],["#767573",0.183],["#c7c6cb",0.146],["#989898",0.132],["#272525",0.119]]},{"id":"R07","pel":"Fujifilm 200","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Tokio y Monte Fuji","pais":"Japón","fecha":"nov 2024","anio":2024,"f":36,"c":39337,"cf":1093,"fmt":"35mm","p":[["#242217",0.241],["#e7e9ec",0.179],["#595240",0.178],["#c4c4bb",0.173],["#988c6b",0.164],["#814a2a",0.066]]},{"id":"R08","pel":"Ilford Vintage Tone 400","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Tokio","pais":"Japón","fecha":"nov 2024","anio":2024,"f":24,"c":43576,"cf":1816,"fmt":"35mm","p":[["#664539",0.34],["#919289",0.178],["#746458",0.164],["#bfccce",0.162],["#381f17",0.137],["#bda873",0.02]]},{"id":"R09","pel":"Kodak Color 100","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Tanti y Córdoba","pais":"Argentina","fecha":"feb 2025","anio":2025,"f":36,"c":46900,"cf":1303,"fmt":"35mm","p":[["#435119",0.294],["#676f47",0.231],["#2a340f",0.15],["#999485",0.116],["#b0b7d3",0.114],["#60737d",0.095]]},{"id":"R10","pel":"Kodak UltraMax 400","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"CABA","pais":"Argentina","fecha":"abr 2025","anio":2025,"f":24,"c":32147,"cf":1339,"fmt":"35mm","p":[["#e7ebe7",0.23],["#232819",0.228],["#525032",0.205],["#8b8060",0.149],["#bbb090",0.128],["#7ab5c6",0.061]]},{"id":"R11","pel":"Ilford XP2 Super 400","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Montevideo","pais":"Uruguay","fecha":"ago 2025","anio":2025,"f":25,"c":37670,"cf":1507,"fmt":"35mm","p":[["#4b4b4b",0.226],["#363636",0.209],["#8b8b8b",0.194],["#686868",0.175],["#aeaeae",0.126],["#cdcdcd",0.07]]},{"id":"R12","pel":"Kodak UltraMax 400","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Tigre y CABA","pais":"Argentina","fecha":"oct 2025","anio":2025,"f":24,"c":32147,"cf":1339,"fmt":"35mm","p":[["#2c2d24",0.249],["#dadfde",0.18],["#c0c1b6",0.161],["#706649",0.138],["#3e482f",0.137],["#a19176",0.135]]},{"id":"R13","pel":"Kodak Gold 200","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Córdoba, La Rioja, CABA y Tigre","pais":"Argentina","fecha":"nov–dic 2025","anio":2025,"f":35,"c":36543,"cf":1044,"fmt":"35mm","p":[["#363829",0.237],["#a7a78a",0.204],["#1d1f1a",0.186],["#c5d0c9",0.174],["#6c6647",0.157],["#a24e3e",0.041]]},{"id":"R14","pel":"Kodak UltraMax 400","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Ushuaia","pais":"Argentina","fecha":"dic 2025","anio":2025,"f":36,"c":32147,"cf":893,"fmt":"35mm","p":[["#e9e9e7",0.257],["#c6cac4",0.227],["#2d2b1e",0.177],["#a19b8b",0.141],["#5a503b",0.135],["#74774d",0.063]]},{"id":"R15","pel":"Kodak Gold 200","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Bariloche","pais":"Argentina","fecha":"ene 2026","anio":2026,"f":33,"c":36543,"cf":1107,"fmt":"35mm","p":[["#dbe1da",0.27],["#252520",0.17],["#b3b6a9",0.163],["#6f6950",0.161],["#b2a17e",0.151],["#52483b",0.085]]},{"id":"R16","pel":"Solaris 100","cam":"Canon Snappy EZ","cs":"Snappy EZ","lz":1988,"lug":"Bariloche","pais":"Argentina","fecha":"ene 2026","anio":2026,"f":36,"c":29390,"cf":816,"fmt":"35mm","p":[["#b3d8c4",0.39],["#8a977e",0.168],["#564a3e",0.152],["#542e26",0.14],["#c5a873",0.083],["#935b40",0.067]]},{"id":"R17","pel":"Kodak T-MAX 100","cam":"Canon Snappy EZ","cs":"Snappy EZ","lz":1988,"lug":"Villa Cañada del Sauce y CABA","pais":"Argentina","fecha":"feb 2026","anio":2026,"f":32,"c":38435,"cf":1201,"fmt":"35mm","p":[["#34302f",0.307],["#4b4645",0.181],["#dedce0",0.177],["#b4b2b3",0.129],["#8f8d8c",0.128],["#696664",0.078]]},{"id":"R18","pel":"Kodak Gold 200","cam":"Canon EOS 5000","cs":"EOS 5000","lz":1995,"lug":"Villa Cañada del Sauce","pais":"Argentina","fecha":"feb 2026","anio":2026,"f":36,"c":36543,"cf":1015,"fmt":"35mm","p":[["#dfd6c4",0.248],["#807663",0.22],["#b4a48d",0.198],["#353023",0.163],["#5b4d3c",0.118],["#89a9bc",0.053]]},{"id":"R19","pel":"CineStill 50D","cam":"Voigtländer Brillant","cs":"Brillant","lz":1932,"lug":"CABA","pais":"Argentina","fecha":"abr 2026","anio":2026,"f":8,"c":37980,"cf":4747,"fmt":"120","p":[["#273e33",0.406],["#d76438",0.228],["#6f4431",0.142],["#8b755a",0.122],["#ceb7ad",0.053],["#eb9f68",0.049]]},{"id":"R20","pel":"Kodak UltraMax 400","cam":"Nikon FM","cs":"Nikon FM","lz":1977,"lug":"CABA","pais":"Argentina","fecha":"jun–jul 2026","anio":2026,"f":25,"c":32147,"cf":1286,"fmt":"35mm","p":[["#1c1d15",0.279],["#a08a62",0.229],["#d8d2c4",0.185],["#50472f",0.18],["#612a13",0.106],["#849fb6",0.021]]},{"id":"R21","pel":"Kodak Vision3 500T","cam":"Nikon FM","cs":"Nikon FM","lz":1977,"lug":"CABA","pais":"Argentina","fecha":"jul 2026","anio":2026,"f":24,"c":39117,"cf":1630,"fmt":"35mm","p":[["#231513",0.319],["#c5cac1",0.221],["#494238",0.207],["#888675",0.17],["#816533",0.061],["#438ebf",0.022]]},{"id":"R22","pel":"Kodak UltraMax 400","cam":"Nikon FM","cs":"Nikon FM","lz":1977,"lug":"CABA","pais":"Argentina","fecha":"sep–oct 2026","anio":2026,"f":37,"c":32147,"cf":869,"fmt":"35mm","p":[["#d8d5cd",0.283],["#262625",0.236],["#513d28",0.155],["#867f73",0.144],["#70b0b7",0.107],["#98985b",0.075]]},{"id":"R23","pel":"Kodak UltraMax 400","cam":"Nikon FM","cs":"Nikon FM","lz":1977,"lug":"CABA","pais":"Argentina","fecha":"oct–nov 2026","anio":2026,"f":37,"c":32147,"cf":869,"fmt":"35mm","p":[["#dcd8d2",0.265],["#2c2524",0.249],["#b0a89c",0.193],["#6a6b6a",0.136],["#7e5a4c",0.092],["#76bec5",0.066]]}]
+;
+const FW=132,FH=88,SQ=88,GAP=14,BAND=30,PAD=18;
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const lum=h=>{const n=parseInt(h.slice(1),16);return .2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255)};
+const pesos=n=>'$'+n.toLocaleString('es-AR');
+const w=r=>r.fmt==='120'?SQ:FW;
+const grupos=[[2023,2024],[2025],[2026]].map(a=>R.filter(r=>a.includes(r.anio)));
+const maxW=Math.max(...grupos.map(g=>PAD*2+g.reduce((s,r)=>s+w(r),0)+GAP*(g.length-1)));
+const H=FH+BAND*2, host=document.getElementById('strips'), tip=document.getElementById('tip');
+grupos.forEach((g,gi)=>{
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML=`<div class="yr">${gi?g[0].anio:'2023–24'}</div>`;
+  const len=PAD*2+g.reduce((s,r)=>s+w(r),0)+GAP*(g.length-1);
+  const svg=el('svg',{viewBox:`0 0 ${maxW} ${H}`,role:'list'});
+  el('rect',{x:0,y:0,width:len,height:H,rx:3,fill:'var(--film)'},svg);
+  for(let x=7;x<len-8;x+=15){el('rect',{x,y:6,width:7,height:9,rx:1.5,fill:'#f4f1ec'},svg);el('rect',{x,y:H-15,width:7,height:9,rx:1.5,fill:'#f4f1ec'},svg)}
+  let x=PAD;
+  g.forEach(r=>{
+    const fw=w(r),y=BAND,G=el('g',{class:'fr',tabindex:0,role:'listitem','aria-label':`${r.id}, ${r.pel}, ${r.cam}${r.lz?' de '+r.lz:''}, ${r.lug}, ${r.fecha}, ${r.f} fotos, ${pesos(r.cf)} por foto`},svg);
+    const cp='c'+r.id;const d=el('clipPath',{id:cp},G);el('rect',{x,y,width:fw,height:FH,rx:2},d);
+    const pal=[...r.p].sort((a,b)=>lum(a[0])-lum(b[0]));const tot=pal.reduce((s,p)=>s+p[1],0);
+    let px=x;const gg=el('g',{'clip-path':`url(#${cp})`},G);
+    pal.forEach((p,i)=>{const pw=i===pal.length-1?x+fw-px:p[1]/tot*fw;el('rect',{x:px,y,width:pw+.4,height:FH,fill:p[0]},gg);px+=pw});
+    el('rect',{class:'ol',x,y,width:fw,height:FH,rx:2,fill:'none',stroke:'rgba(255,255,255,.08)'},G);
+    const top=`${r.id}  ${r.pel.toUpperCase()}`;
+    const t1=el('text',{x:x+1,y:y-5,'font-size':8,'font-family':'Montserrat,sans-serif','font-weight':600,fill:'var(--edge)'},G);t1.textContent=top;
+    if(top.length*5.3>fw)t1.setAttribute('textLength',fw-2),t1.setAttribute('lengthAdjust','spacingAndGlyphs');
+    const bot=`${r.cs.toUpperCase()}${r.lz?' · '+r.lz:''} · ${pesos(r.cf)}`;
+    const t2=el('text',{x:x+1,y:y+FH+11,'font-size':8,'font-family':'Montserrat,sans-serif','font-weight':600,fill:'var(--edge)'},G);t2.textContent=bot;
+    if(bot.length*5.3>fw)t2.setAttribute('textLength',fw-2),t2.setAttribute('lengthAdjust','spacingAndGlyphs');
+    const html=`<b>${r.id} · ${r.pel}</b>${r.cam}${r.lz?` <span class="m">(salió en ${r.lz})</span>`:''}<br>${r.lug} · ${r.fecha}<br>${r.f} fotos · ${pesos(r.c)} el rollo · <b style="display:inline">${pesos(r.cf)}</b> por foto`;
+    const show=(cx,cy)=>{tip.innerHTML=html;tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,cx-tw/2))+'px';tip.style.top=(cy-th-14<8?cy+18:cy-th-14)+'px'};
+    G.addEventListener('mousemove',e=>show(e.clientX,e.clientY));
+    G.addEventListener('mouseleave',()=>tip.style.opacity=0);
+    G.addEventListener('focus',()=>{const b=G.getBoundingClientRect();show(b.left+b.width/2,b.top)});
+    G.addEventListener('blur',()=>tip.style.opacity=0);
+    x+=fw+GAP;
+  });
+  row.appendChild(svg);host.appendChild(row);
+});
+}
+</script>
+</body></html>
